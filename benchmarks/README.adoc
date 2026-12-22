@@ -2,9 +2,9 @@
 
 == Purpose
 
-This benchmark suite compares the performance of [`png_conform`](../README.adoc) against [`pngcheck`](https://github.com/pnggroup/pngcheck), focusing on execution time and memory usage metrics.
+This benchmark suite compares the performance of [`eikopixel-png`](../README.adoc) against [`pngcheck`](https://github.com/pnggroup/pngcheck), focusing on execution time and memory usage metrics.
 
-The benchmark suite measures real-world performance differences between the pure Ruby implementation (png_conform) and the native C implementation (pngcheck) when validating PNG files.
+The benchmark suite measures real-world performance differences between the pure Ruby implementation (eikopixel-png) and the native C implementation (pngcheck) when validating PNG files.
 
 == Features
 
@@ -24,7 +24,7 @@ run_benchmark.rb (CLI)
         │
         └─► BenchmarkRunner (Orchestrator)
                 │
-                ├─► PngConformRunner
+                ├─► EikopixelPngRunner
                 ├─► PngcheckRunner
                 ├─► MetricsCollector
                 └─► ReportGenerator
@@ -35,7 +35,7 @@ run_benchmark.rb (CLI)
 `run_benchmark.rb`:: Command-line interface with option parsing
 `BenchmarkRunner`:: Coordinates file discovery, tool execution, and reporting
 `ToolRunner`:: Base class for tool execution with performance measurement
-`PngConformRunner`:: Executes [`png_conform`](../exe/png_conform) CLI
+`EikopixelPngRunner`:: Executes [`eikopixel-png`](../exe/eikopixel-png) CLI
 `PngcheckRunner`:: Executes system `pngcheck` binary
 `MetricsCollector`:: Gathers and analyzes performance statistics
 `ReportGenerator`:: Formats output in multiple formats
@@ -48,7 +48,7 @@ Ensure both tools are available:
 
 [source,shell]
 ----
-# png_conform (from project root)
+# eikopixel-png (from project root)
 bundle install
 
 # pngcheck (system binary)
@@ -61,8 +61,8 @@ apt-get install pngcheck  # Linux
 
 [source,shell]
 ----
-# Check png_conform
-./exe/png_conform --version
+# Check eikopixel-png
+./exe/eikopixel-png --version
 
 # Check pngcheck
 which pngcheck
@@ -88,7 +88,7 @@ Run default benchmark with all PNG files in the test suite:
 $ ./benchmarks/run_benchmark.rb
 Initializing benchmark...
 Checking tool availability...
-  ✓ png_conform is available
+  ✓ eikopixel-png is available
   ✓ pngcheck is available
 
 Found 177 PNG files to test
@@ -97,8 +97,8 @@ Running benchmarks...
   Iterations: 3
   Warmup runs: 1
 
-Benchmarking png_conform...
-  [========================================] 100.0% (1062/1062) png_conform
+Benchmarking eikopixel-png...
+  [========================================] 100.0% (1062/1062) eikopixel-png
 
 Benchmarking pngcheck...
   [========================================] 100.0% (1062/1062) pngcheck
@@ -114,7 +114,7 @@ Configuration:
   Total runs:       1062
 
 Tools:
-  png_conform: 531/531 successful
+  eikopixel_png: 531/531 successful
   pngcheck: 531/531 successful
 
 --------------------------------------------------------------------------------
@@ -122,7 +122,7 @@ PERFORMANCE SUMMARY
 --------------------------------------------------------------------------------
 
 Tool           Avg Time    Files/sec   Peak Memory   Winner
-png_conform    45.2ms      22.1        45.2 MB
+eikopixel-png    45.2ms      22.1        45.2 MB
 pngcheck       12.3ms      81.3        8.5 MB        ✓
 
 Performance Difference:
@@ -195,7 +195,7 @@ output:
 
 `-i, --iterations N`:: Number of iterations per file (default: 3)
 `-w, --warmup N`:: Number of warmup runs (default: 1)
-`-t, --tool TOOL`:: Enable specific tool only (png_conform or pngcheck)
+`-t, --tool TOOL`:: Enable specific tool only (eikopixel-png or pngcheck)
 
 .Run 10 iterations with 2 warmup runs
 [example]
@@ -206,12 +206,12 @@ output:
 ----
 ====
 
-.Benchmark only png_conform
+.Benchmark only eikopixel-png
 [example]
 ====
 [source,shell]
 ----
-./benchmarks/run_benchmark.rb --tool png_conform
+./benchmarks/run_benchmark.rb --tool eikopixel_png
 ----
 ====
 
@@ -273,7 +273,7 @@ timeout: 30        # Timeout per file (seconds)
 
 # Tool configuration
 tools:
-  png_conform:
+  eikopixel_png:
     enabled: true
     options:
       cli_options: ["--quiet"]  # CLI arguments
@@ -315,7 +315,7 @@ PERFORMANCE SUMMARY
 --------------------------------------------------------------------------------
 
 Tool           Avg Time    Files/sec   Peak Memory   Winner
-png_conform    45.2ms      22.1        45.2 MB
+eikopixel-png    45.2ms      22.1        45.2 MB
 pngcheck       12.3ms      81.3        8.5 MB        ✓
 
 Performance Difference:
@@ -326,7 +326,7 @@ Performance Difference:
 DETAILED STATISTICS
 --------------------------------------------------------------------------------
 
-png_conform:
+eikopixel_png:
   Runs:        531/531 successful
 
   Execution Time:
@@ -365,10 +365,10 @@ Machine-readable structured data for CI/CD integration.
     "timestamp": "2025-11-18T08:00:00Z",
     "files_tested": 177,
     "total_runs": 1062,
-    "tools": ["png_conform", "pngcheck"]
+    "tools": ["eikopixel-png", "pngcheck"]
   },
   "comparison": {
-    "tool1": "png_conform",
+    "tool1": "eikopixel-png",
     "tool2": "pngcheck",
     "faster_tool": "pngcheck",
     "time_difference_percent": 72.8,
@@ -379,7 +379,7 @@ Machine-readable structured data for CI/CD integration.
   },
   "tool_statistics": [
     {
-      "tool": "png_conform",
+      "tool": "eikopixel-png",
       "total_runs": 531,
       "successful_runs": 531,
       "execution_time": {
@@ -405,8 +405,8 @@ Spreadsheet-compatible format for data analysis.
 [source,csv]
 ----
 Tool,File,Execution Time (ms),Peak Memory (MB),Success,Exit Code,Timed Out,Timestamp
-png_conform,spec/fixtures/pngsuite/basic/basn0g01.png,42.3,44.5,true,0,false,2025-11-18T08:00:00Z
-png_conform,spec/fixtures/pngsuite/basic/basn0g02.png,43.1,44.7,true,0,false,2025-11-18T08:00:01Z
+eikopixel-png,spec/fixtures/pngsuite/basic/basn0g01.png,42.3,44.5,true,0,false,2025-11-18T08:00:00Z
+eikopixel-png,spec/fixtures/pngsuite/basic/basn0g02.png,43.1,44.7,true,0,false,2025-11-18T08:00:01Z
 pngcheck,spec/fixtures/pngsuite/basic/basn0g01.png,11.2,8.3,true,0,false,2025-11-18T08:00:02Z
 ...
 ----
@@ -427,11 +427,11 @@ Documentation-friendly format for GitHub/GitLab.
 
 - **Files tested**: 177 PNG files
 - **Total runs**: 1062
-- **Tools**: png_conform, pngcheck
+- **Tools**: eikopixel-png, pngcheck
 
 ## Performance Summary
 
-| Metric | png_conform | pngcheck | Winner |
+| Metric | eikopixel-png | pngcheck | Winner |
 |--------|----------|----------|--------|
 | Avg Time | 45.2ms | 12.3ms | pngcheck |
 | Files/sec | 22.1 | 81.3 | pngcheck |
@@ -463,9 +463,9 @@ Min/Max:: Minimum and maximum observed values
 Based on the implementation differences:
 
 * *pngcheck* (native C): Faster execution, lower memory usage
-* *png_conform* (pure Ruby): Slower execution, higher memory usage, but more features
+* *eikopixel-png* (pure Ruby): Slower execution, higher memory usage, but more features
 
-The trade-off is between performance and functionality - png_conform provides comprehensive validation, modern chunk support, and rich reporting that pngcheck lacks.
+The trade-off is between performance and functionality - eikopixel-png provides comprehensive validation, modern chunk support, and rich reporting that pngcheck lacks.
 
 == Troubleshooting
 

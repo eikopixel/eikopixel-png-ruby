@@ -2,14 +2,14 @@
 
 ## Purpose
 
-Apply the same contract to the other file formats that `png_conform` publicly advertises, using their own normative specifications rather than mislabeling their requirements as ISO/IEC 15948 rules.
+Apply the same contract to the other file formats that `eikopixel-png` publicly advertises, using their own normative specifications rather than mislabeling their requirements as ISO/IEC 15948 rules.
 
 ## Work
 
-- Update all 19 validators under `lib/png_conform/validators/mng/` and `lib/png_conform/validators/jng/` to require the stable IDs cataloged in card 02.
+- Update all 19 validators under `lib/eikopixel/png/validators/mng/` and `lib/eikopixel/png/validators/jng/` to require the stable IDs cataloged in card 02.
 - Preserve MNG/JNG byte offsets, chunk type/index, field context, expected/actual values, severity, and format in the shared location/context projection.
 - Extend the existing MNG/JNG validator specs with structured identity and citation assertions for representative length, field, sequence, and required-chunk failures.
-- Add MNG/JNG emitter coverage to `spec/png_conform/diagnostics/emitter_coverage_spec.rb` so future rules cannot silently return to message-only errors.
+- Add MNG/JNG emitter coverage to `spec/eikopixel/png/diagnostics/emitter_coverage_spec.rb` so future rules cannot silently return to message-only errors.
 
 ## Dependencies
 
@@ -23,12 +23,12 @@ Apply the same contract to the other file formats that `png_conform` publicly ad
 - The emitter completeness spec covers the MNG/JNG validator directories and fails on an uncataloged finding.
 
 ```bash
-bundle exec rspec spec/png_conform/diagnostics/emitter_coverage_spec.rb \
-  spec/png_conform/validators/mng \
-  spec/png_conform/validators/jng
+bundle exec rspec spec/eikopixel/png/diagnostics/emitter_coverage_spec.rb \
+  spec/eikopixel/png/validators/mng \
+  spec/eikopixel/png/validators/jng
 ```
 
 ## Status
 
 State: done
-PR: https://github.com/claricle/png_conform/pull/16
+PR: https://github.com/eikopixel/eikopixel-png-ruby/pull/16

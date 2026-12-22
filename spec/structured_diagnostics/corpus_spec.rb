@@ -30,7 +30,7 @@ RSpec.describe "Structured diagnostics corpus" do
 
     it "matches the complete report for #{relative}", :aggregate_failures do
       report = JSON.parse(File.read(golden))
-      result = PngConform::Services::ValidationService.validate_file(input)
+      result = Eikopixel::Png::Services::ValidationService.validate_file(input)
         .validation_result
 
       expect(report.fetch("schema_version")).to eq(LensCore::SCHEMA_VERSION)

@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require_relative "png_conform_runner"
+require_relative "eikopixel_png_runner"
 require_relative "pngcheck_runner"
 require_relative "metrics_collector"
 require_relative "report_generator"
@@ -55,7 +55,7 @@ class BenchmarkRunner
       warmup_runs: 1,
       timeout: 30,
       tools: {
-        png_conform: { enabled: true, options: {} },
+        eikopixel_png: { enabled: true, options: {} },
         pngcheck: { enabled: true, options: {} },
       },
       output: {
@@ -69,9 +69,9 @@ class BenchmarkRunner
   def initialize_runners
     runners = {}
 
-    if config[:tools][:png_conform][:enabled]
-      runners[:png_conform] = PngConformRunner.new(
-        config[:tools][:png_conform][:options],
+    if config[:tools][:eikopixel_png][:enabled]
+      runners[:eikopixel_png] = EikopixelPngRunner.new(
+        config[:tools][:eikopixel_png][:options],
       )
     end
 

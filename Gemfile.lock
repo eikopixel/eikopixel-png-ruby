@@ -8,7 +8,7 @@ GIT
 PATH
   remote: .
   specs:
-    png_conform (0.1.9)
+    eikopixel-png (0.2.0)
       bindata (~> 3.0.1)
       lens_core
       lutaml (~> 0.12.0)
@@ -238,9 +238,9 @@ PLATFORMS
   x86_64-linux-musl
 
 DEPENDENCIES
+  eikopixel-png!
   lens_core!
   openssl (~> 3.0)
-  png_conform!
   rake
   rspec
   rubocop

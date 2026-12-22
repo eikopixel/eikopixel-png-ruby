@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require "png_conform"
+require "eikopixel-png"
 
 RSpec.configure do |config|
   # Enable flags like --only-failures and --next-failure

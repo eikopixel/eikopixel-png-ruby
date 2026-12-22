@@ -2,12 +2,12 @@
 #
 # One stable ID per violated requirement (or informational finding) across
 # PNG, APNG, MNG and JNG. Loaded and validated by
-# PngConform::Diagnostics::Catalog; coverage of every emitter is proven by
-# spec/png_conform/diagnostics/catalog_spec.rb.
+# Eikopixel::Png::Diagnostics::Catalog; coverage of every emitter is proven by
+# spec/eikopixel/png/diagnostics/catalog_spec.rb.
 #
 # requirements:  conformance findings; each carries a specification citation.
 # informational: non-conformance messages; deliberately no citation.
-# emitters:      the call sites (file relative to lib/png_conform, normalized
+# emitters:      the call sites (file relative to lib/eikopixel/png, normalized
 #                call text, optional site count) that report the finding.
 # abstract:      shared BaseValidator helper findings; never bound to a
 #                validator call site (each call site has its own ID).
@@ -43,7 +43,7 @@ specifications:
     version: "n/a"
     url: null
   profile:
-    name: "png_conform validation profiles (config/validation_profiles.yml)"
+    name: "eikopixel-png validation profiles (config/validation_profiles.yml)"
     version: "1"
     url: null
 requirements:
@@ -2854,24 +2854,24 @@ excluded_sources:
     paths: ["pipelines/"]
     classification: dormant
     decision: exclude
-    constants: ["PngConform::Pipelines"]
+    constants: ["Eikopixel::Png::Pipelines"]
     reference_pattern: "Pipelines|ValidationPipeline|pipeline_result"
     rationale: >-
-      Nothing requires lib/png_conform/pipelines/ and no documented public
+      Nothing requires lib/eikopixel/png/pipelines/ and no documented public
       contract names it. Its sequence and signature stages repeat messages
       the active ValidationOrchestrator already emits, which are cataloged as
       all.signature.unknown, png.IHDR.missing, png.IEND.missing and
       png.IDAT.missing. Wiring or cataloging the stages would duplicate those
       IDs for unreachable code.
     evidence:
-      - "No require_relative of pipelines/ in lib/png_conform.rb or any file it loads."
-      - "PngConform::Pipelines is undefined after requiring png_conform and loading all 47 registered validators."
+      - "No require_relative of pipelines/ in lib/eikopixel/png.rb or any file it loads."
+      - "Eikopixel::Png::Pipelines is undefined after requiring eikopixel-png and loading all 47 registered validators."
       - "No reference in spec/, exe/, bin/, examples/, benchmarks/, docs/, README.adoc or Rakefile."
   zlib_validator:
     paths: ["services/zlib_validator.rb"]
     classification: dormant
     decision: exclude
-    constants: ["PngConform::Services::ZlibValidator"]
+    constants: ["Eikopixel::Png::Services::ZlibValidator"]
     reference_pattern: "ZlibValidator|zlib_validator"
     rationale: >-
       Services::ZlibValidator is never required and has no spec or
@@ -2880,13 +2880,13 @@ excluded_sources:
       png.iTXt.decompress) and are cataloged there.
     evidence:
       - "No require of services/zlib_validator in lib/."
-      - "PngConform::Services::ZlibValidator is undefined after requiring png_conform."
+      - "Eikopixel::Png::Services::ZlibValidator is undefined after requiring eikopixel-png."
       - "No reference in spec/, exe/, bin/, examples/, benchmarks/, docs/, README.adoc or Rakefile."
   streaming_idat_validator:
     paths: ["validators/streaming_idat_validator.rb"]
     classification: dormant
     decision: exclude
-    constants: ["PngConform::Validators::StreamingIdatValidator"]
+    constants: ["Eikopixel::Png::Validators::StreamingIdatValidator"]
     reference_pattern: "StreamingIdatValidator|streaming_idat_validator"
     rationale: >-
       StreamingIdatValidator is not in ChunkRegistry::VALIDATOR_PATHS, is never
@@ -2894,7 +2894,7 @@ excluded_sources:
       IdatValidator is the active IDAT validator and is cataloged.
     evidence:
       - "Absent from ChunkRegistry::VALIDATOR_PATHS (47 entries)."
-      - "PngConform::Validators::StreamingIdatValidator is undefined after requiring png_conform and loading all registered validators."
+      - "Eikopixel::Png::Validators::StreamingIdatValidator is undefined after requiring eikopixel-png and loading all registered validators."
       - "No reference in spec/, exe/, bin/, examples/, benchmarks/, docs/, README.adoc or Rakefile."
   validation_service_helpers:
     paths: ["services/validation_service.rb"]

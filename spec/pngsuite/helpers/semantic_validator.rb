@@ -4,7 +4,7 @@ require_relative "pngcheck_parser"
 
 module PngSuite
   module Helpers
-    # Validates PNG files using png_conform Ruby API and compares against pngcheck
+    # Validates PNG files using eikopixel-png Ruby API and compares against pngcheck
     class SemanticValidator
       attr_reader :fixture_path, :expected_output_path
 
@@ -23,12 +23,12 @@ module PngSuite
 
       def failure_message
         [
-          "Expected png_conform validation to match pngcheck for #{File.basename(@fixture_path)}",
+          "Expected eikopixel-png validation to match pngcheck for #{File.basename(@fixture_path)}",
           "",
           "Expected (from pngcheck):",
           format_expected,
           "",
-          "Actual (from png_conform Ruby API):",
+          "Actual (from eikopixel-png Ruby API):",
           format_actual,
           "",
           "Mismatches:",
@@ -52,8 +52,8 @@ module PngSuite
 
       def validation_service
         @validation_service ||= begin
-          PngConform::Readers::StreamingReader.open(@fixture_path) do |reader|
-            service = PngConform::Services::ValidationService.new(reader)
+          Eikopixel::Png::Readers::StreamingReader.open(@fixture_path) do |reader|
+            service = Eikopixel::Png::Services::ValidationService.new(reader)
             # service.validate returns FileAnalysis
             @validation_result = service.validate
             service

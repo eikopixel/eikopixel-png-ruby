@@ -2,19 +2,19 @@
 
 == Purpose
 
-This document compares PngConform with other PNG validation and analysis tools to help you choose the right tool for your needs.
+This document compares Eikopixel::Png with other PNG validation and analysis tools to help you choose the right tool for your needs.
 
 == Comparison with pngcheck
 
 === Overview
 
-PngConform is inspired by and compatible with `pngcheck`, the reference PNG validation tool by Greg Roelofs.
+Eikopixel::Png is inspired by and compatible with `pngcheck`, the reference PNG validation tool by Greg Roelofs.
 
 === Feature Comparison
 
 [cols="3,2,2",options="header"]
 |===
-|Feature |pngcheck |PngConform
+|Feature |pngcheck |Eikopixel::Png
 
 |PNG validation
 |✓
@@ -83,7 +83,7 @@ PngConform is inspired by and compatible with `pngcheck`, the reference PNG vali
 
 === Output Compatibility
 
-PngConform provides pngcheck-compatible text output plus enhanced formats:
+Eikopixel::Png provides pngcheck-compatible text output plus enhanced formats:
 
 **pngcheck**:
 [source]
@@ -91,13 +91,13 @@ PngConform provides pngcheck-compatible text output plus enhanced formats:
 OK: image.png (32x32, 8-bit/color RGB, non-interlaced).
 ----
 
-**PngConform (compatible)**:
+**Eikopixel::Png (compatible)**:
 [source]
 ----
 ✅ OK: image.png (32x32, 8-bit/color RGB, non-interlaced, 🗜️ -89.2%)
 ----
 
-**PngConform (enhanced)**:
+**Eikopixel::Png (enhanced)**:
 [source,yaml]
 ----
 filename: image.png
@@ -127,7 +127,7 @@ resolution:
 * Integration with shell scripts
 * Performance-critical batch processing
 
-=== When to Use PngConform
+=== When to Use Eikopixel::Png
 
 **Advantages**:
 
@@ -156,7 +156,7 @@ resolution:
 
 [cols="2,2,2",options="header"]
 |===
-|Feature |ImageMagick |PngConform
+|Feature |ImageMagick |Eikopixel::Png
 
 |PNG validation
 |Basic
@@ -189,7 +189,7 @@ resolution:
 
 **When to use ImageMagick**: Format conversion, basic info, many formats
 
-**When to use PngConform**: PNG-specific validation, detailed analysis, CI/CD
+**When to use Eikopixel::Png**: PNG-specific validation, detailed analysis, CI/CD
 
 === pngcrush
 
@@ -197,7 +197,7 @@ resolution:
 
 [cols="2,2,2",options="header"]
 |===
-|Feature |pngcrush |PngConform
+|Feature |pngcrush |Eikopixel::Png
 
 |Validation
 |Basic
@@ -226,7 +226,7 @@ resolution:
 
 **When to use pngcrush**: Actually optimize files
 
-**When to use PngConform**: Analyze before optimization, validate results, get recommendations
+**When to use Eikopixel::Png**: Analyze before optimization, validate results, get recommendations
 
 === libpng
 
@@ -234,7 +234,7 @@ resolution:
 
 [cols="2,2,2",options="header"]
 |===
-|Feature |libpng |PngConform
+|Feature |libpng |Eikopixel::Png
 
 |Level
 |Library (C)
@@ -263,7 +263,7 @@ resolution:
 
 **When to use libpng**: C/C++ applications, core PNG reading
 
-**When to use PngConform**: Ruby applications, validation reports, CI/CD
+**When to use Eikopixel::Png**: Ruby applications, validation reports, CI/CD
 
 == Integration Examples
 
@@ -278,11 +278,11 @@ for file in *.png; do
 done
 ----
 
-**After** (PngConform):
+**After** (Eikopixel::Png):
 [source,bash]
 ----
 #!/bin/bash
-png_conform check --quiet *.png
+eikopixel-png check --quiet *.png
 # Exit code 0 if all valid, 1 if any invalid
 ----
 
@@ -294,18 +294,18 @@ png_conform check --quiet *.png
 identify -format "%wx%h %[bit-depth]" image.png
 ----
 
-**After** (PngConform):
+**After** (Eikopixel::Png):
 [source,bash]
 ----
-png_conform check --format yaml image.png | grep -E "width|height|bit_depth"
+eikopixel-png check --format yaml image.png | grep -E "width|height|bit_depth"
 ----
 
 Or with Ruby API:
 [source,ruby]
 ----
-require "png_conform"
+require "eikopixel-png"
 
-service = PngConform::Services::ValidationService.new
+service = Eikopixel::Png::Services::ValidationService.new
 result = service.validate_file("image.png")
 
 puts "#{result.image_info.width}x#{result.image_info.height}"
@@ -327,7 +327,7 @@ Tested with 100 PNG files (avg 500KB each):
 |5MB
 |C implementation
 
-|PngConform
+|Eikopixel::Png
 |1.2s
 |45MB
 |Ruby, includes analysis
@@ -343,7 +343,7 @@ Tested with 100 PNG files (avg 500KB each):
 |Performs optimization
 |===
 
-**PngConform Performance**:
+**Eikopixel::Png Performance**:
 
 * Streaming mode: ~same as pngcheck for large files
 * Full-load mode: Better for small files (< 1MB)
@@ -359,7 +359,7 @@ Tested with 100 PNG files (avg 500KB each):
 * Minimal memory available
 * Only need basic validation
 
-**Use PngConform** if:
+**Use Eikopixel::Png** if:
 
 * Need detailed analysis (worth 50% overhead)
 * Integration with Ruby apps
@@ -372,25 +372,25 @@ Tested with 100 PNG files (avg 500KB each):
 
 [cols="2,2,2,2,2",options="header"]
 |===
-|Format |pngcheck |ImageMagick |PngConform |Notes
+|Format |pngcheck |ImageMagick |Eikopixel::Png |Notes
 
 |Text
 |✓
 |✓
 |✓
-|PngConform: colored + emojis
+|Eikopixel::Png: colored + emojis
 
 |JSON
 |No
 |✓ (via convert)
 |✓
-|PngConform: native support
+|Eikopixel::Png: native support
 
 |YAML
 |No
 |No
 |✓
-|PngConform only
+|Eikopixel::Png only
 
 |XML
 |No
@@ -411,10 +411,10 @@ Tested with 100 PNG files (avg 500KB each):
 
 **ImageMagick**: C API, bindings for many languages
 
-**PngConform**: Native Ruby API
+**Eikopixel::Png**: Native Ruby API
 [source,ruby]
 ----
-service = PngConform::Services::ValidationService.new
+service = Eikopixel::Png::Services::ValidationService.new
 result = service.validate_file("image.png")
 # Full object-oriented API
 ----
@@ -431,8 +431,8 @@ result = service.validate_file("image.png")
 - run: pngcheck assets/*.png
 
 # After
-- run: gem install png_conform
-- run: png_conform check --quiet assets/*.png
+- run: gem install eikopixel-png
+- run: eikopixel-png check --quiet assets/*.png
 ----
 
 **Get structured output**:
@@ -442,8 +442,8 @@ result = service.validate_file("image.png")
 # pngcheck (text only)
 pngcheck image.png
 
-# PngConform (JSON for parsing)
-png_conform check --format json image.png | jq .valid
+# Eikopixel::Png (JSON for parsing)
+eikopixel-png check --format json image.png | jq .valid
 ----
 
 === From ImageMagick identify
@@ -456,7 +456,7 @@ png_conform check --format json image.png | jq .valid
 output = `identify -format "%wx%h" image.png`
 
 # After (Ruby API)
-result = PngConform::Services::ValidationService.validate_file("image.png")
+result = Eikopixel::Png::Services::ValidationService.validate_file("image.png")
 dimensions = "#{result.image_info.width}x#{result.image_info.height}"
 ----
 
@@ -466,7 +466,7 @@ dimensions = "#{result.image_info.width}x#{result.image_info.height}"
 
 [cols="3,1,1,1,1",options="header"]
 |===
-|Feature |pngcheck |ImageMagick |pngcrush |PngConform
+|Feature |pngcheck |ImageMagick |pngcrush |Eikopixel::Png
 
 |CRC validation
 |✓
@@ -515,7 +515,7 @@ dimensions = "#{result.image_info.width}x#{result.image_info.height}"
 
 [cols="3,1,1,1,1",options="header"]
 |===
-|Feature |pngcheck |ImageMagick |pngcrush |PngConform
+|Feature |pngcheck |ImageMagick |pngcrush |Eikopixel::Png
 
 |Resolution/DPI
 |Basic
@@ -562,7 +562,7 @@ dimensions = "#{result.image_info.width}x#{result.image_info.height}"
 
 == Conclusion
 
-=== Choose PngConform when you need:
+=== Choose Eikopixel::Png when you need:
 
 * Ruby integration
 * Structured output (YAML/JSON)
@@ -592,25 +592,25 @@ dimensions = "#{result.image_info.width}x#{result.image_info.height}"
 * Compression improvement
 * File size reduction
 
-=== Use PngConform with other tools:
+=== Use Eikopixel::Png with other tools:
 
 [example]
 ====
 [source,bash]
 ----
 # Validate first
-png_conform check image.png
+eikopixel-png check image.png
 
 # Then optimize
 pngcrush -brute image.png optimized.png
 
 # Verify optimization
-png_conform check --optimize optimized.png
+eikopixel-png check --optimize optimized.png
 ----
 ====
 
 == See Also
 
-* link:../README.adoc[PngConform Documentation]
+* link:../README.adoc[Eikopixel::Png Documentation]
 * link:CHUNK_TYPES.adoc[Chunk Types Reference]
 * link:CLI_OPTIONS.adoc[CLI Options]

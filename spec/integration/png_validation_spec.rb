@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 require "spec_helper"
-require "png_conform/reporters/summary_reporter"
+require "eikopixel/png/reporters/summary_reporter"
 
 RSpec.describe "PNG Validation Integration" do
   let(:fixture_dir) { File.join(__dir__, "../fixtures/pngsuite") }
@@ -12,7 +12,7 @@ RSpec.describe "PNG Validation Integration" do
 
       file_path = File.join(fixture_dir, "basic/non_interlaced/basn0g01.png")
 
-      result = PngConform::Services::ValidationService.validate_file(file_path)
+      result = Eikopixel::Png::Services::ValidationService.validate_file(file_path)
       expect(result.valid?).to be true
       expect(result.error_messages).to be_empty
     end
@@ -22,7 +22,7 @@ RSpec.describe "PNG Validation Integration" do
 
       file_path = File.join(fixture_dir, "basic/non_interlaced/basn2c08.png")
 
-      result = PngConform::Services::ValidationService.validate_file(file_path)
+      result = Eikopixel::Png::Services::ValidationService.validate_file(file_path)
       expect(result.valid?).to be true
     end
 
@@ -31,7 +31,7 @@ RSpec.describe "PNG Validation Integration" do
 
       file_path = File.join(fixture_dir, "basic/non_interlaced/basn3p08.png")
 
-      result = PngConform::Services::ValidationService.validate_file(file_path)
+      result = Eikopixel::Png::Services::ValidationService.validate_file(file_path)
       expect(result.valid?).to be true
     end
   end
@@ -42,7 +42,7 @@ RSpec.describe "PNG Validation Integration" do
 
       file_path = File.join(fixture_dir, "corrupted/xhdn0g08.png")
 
-      result = PngConform::Services::ValidationService.validate_file(file_path)
+      result = Eikopixel::Png::Services::ValidationService.validate_file(file_path)
       expect(result.valid?).to be false
       expect(result.error_messages.any? do |e|
         e.message.include?("CRC")
@@ -54,7 +54,7 @@ RSpec.describe "PNG Validation Integration" do
 
       file_path = File.join(fixture_dir, "ordering/oi1n0g16.png")
 
-      result = PngConform::Services::ValidationService.validate_file(file_path)
+      result = Eikopixel::Png::Services::ValidationService.validate_file(file_path)
       expect(result.valid?).to be true
     end
 
@@ -63,7 +63,7 @@ RSpec.describe "PNG Validation Integration" do
 
       file_path = File.join(fixture_dir, "corrupted/xcsn0g01.png")
 
-      result = PngConform::Services::ValidationService.validate_file(file_path)
+      result = Eikopixel::Png::Services::ValidationService.validate_file(file_path)
       expect(result.valid?).to be false
       expect(result.error_count).to be > 0
     end
@@ -75,10 +75,10 @@ RSpec.describe "PNG Validation Integration" do
 
       file_path = File.join(fixture_dir, "basic/non_interlaced/basn2c08.png")
 
-      result = PngConform::Services::ValidationService.validate_file(file_path)
+      result = Eikopixel::Png::Services::ValidationService.validate_file(file_path)
       chunk_types = result.chunks.map(&:type).uniq
 
-      profile_result = PngConform::Services::ProfileManager
+      profile_result = Eikopixel::Png::Services::ProfileManager
         .validate_file_against_profile(chunk_types, :web)
 
       expect(profile_result[:valid]).to be true
@@ -90,10 +90,10 @@ RSpec.describe "PNG Validation Integration" do
 
       file_path = File.join(fixture_dir, "basic/non_interlaced/basn0g01.png")
 
-      result = PngConform::Services::ValidationService.validate_file(file_path)
+      result = Eikopixel::Png::Services::ValidationService.validate_file(file_path)
       chunk_types = result.chunks.map(&:type).uniq
 
-      profile_result = PngConform::Services::ProfileManager
+      profile_result = Eikopixel::Png::Services::ProfileManager
         .validate_file_against_profile(chunk_types, :strict)
 
       expect(profile_result[:valid]).to be true
@@ -108,11 +108,11 @@ RSpec.describe "PNG Validation Integration" do
       file_path = File.join(fixture_dir, "basic/non_interlaced/basn2c08.png")
 
       # Validate file
-      result = PngConform::Services::ValidationService.validate_file(file_path)
+      result = Eikopixel::Png::Services::ValidationService.validate_file(file_path)
 
       # Generate report with captured output
       output_io = StringIO.new
-      reporter = PngConform::Reporters::SummaryReporter.new(output_io)
+      reporter = Eikopixel::Png::Reporters::SummaryReporter.new(output_io)
       reporter.report(result)
 
       output = output_io.string

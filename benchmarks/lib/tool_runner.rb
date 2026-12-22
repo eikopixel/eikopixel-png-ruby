@@ -3,7 +3,7 @@
 # Base class for running validation tools and measuring their performance.
 #
 # Provides a common interface for executing different PNG validation tools
-# (png_conform, pngcheck) and collecting performance metrics.
+# (eikopixel-png, pngcheck) and collecting performance metrics.
 class ToolRunner
   attr_reader :name, :command, :options
 

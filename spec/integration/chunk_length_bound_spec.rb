@@ -13,24 +13,24 @@ RSpec.describe "Chunk length bound" do
 
   def analyze(reader_type, path)
     if reader_type == :full_load
-      reader = PngConform::Readers::FullLoadReader.new(path)
+      reader = Eikopixel::Png::Readers::FullLoadReader.new(path)
       begin
-        PngConform::Services::ValidationOrchestrator.new(reader, path).validate
+        Eikopixel::Png::Services::ValidationOrchestrator.new(reader, path).validate
       ensure
         reader.close
       end
     else
-      PngConform::Container.open_reader(reader_type, path) do |streaming|
-        PngConform::Container
+      Eikopixel::Png::Container.open_reader(reader_type, path) do |streaming|
+        Eikopixel::Png::Container
           .validation_orchestrator(streaming, path, {}).validate
       end
     end
   end
 
   def analyze_bytes(bytes)
-    reader = PngConform::Readers::StreamingReader.new(StringIO.new(bytes))
+    reader = Eikopixel::Png::Readers::StreamingReader.new(StringIO.new(bytes))
     reader.read_signature
-    PngConform::Services::ValidationOrchestrator.new(reader).validate
+    Eikopixel::Png::Services::ValidationOrchestrator.new(reader).validate
   end
 
   def framing_findings(analysis)

@@ -14,7 +14,7 @@ timeout: 30
 
 # Tool configuration
 tools:
-  png_conform:
+  eikopixel_png:
     enabled: true
     options:
       cli_options: ["--quiet"]

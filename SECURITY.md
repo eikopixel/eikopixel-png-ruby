@@ -11,7 +11,7 @@ We release patches for security vulnerabilities. Currently supported versions:
 
 ## Reporting a Vulnerability
 
-The PngConform team takes security bugs seriously. We appreciate your efforts to responsibly disclose your findings.
+The Eikopixel::Png team takes security bugs seriously. We appreciate your efforts to responsibly disclose your findings.
 
 ### How to Report
 
@@ -20,7 +20,7 @@ The PngConform team takes security bugs seriously. We appreciate your efforts to
 Instead, please report them via email to:
 
 - **Email**: open.source@ribose.com
-- **Subject**: [SECURITY] PngConform - Brief description
+- **Subject**: [SECURITY] Eikopixel::Png - Brief description
 
 ### What to Include
 
@@ -52,14 +52,14 @@ After the initial reply to your report, the security team will:
 
 ## Security Best Practices
 
-When using PngConform:
+When using Eikopixel::Png:
 
 ### File Input Validation
 
 ```ruby
 # Always validate file existence and size before processing
 if File.exist?(path) && File.size(path) < MAX_FILE_SIZE
-  service = PngConform::Services::ValidationService.new
+  service = Eikopixel::Png::Services::ValidationService.new
   result = service.validate_file(path)
 else
   # Handle invalid file
@@ -74,7 +74,7 @@ MAX_FILE_SIZE = 100 * 1024 * 1024  # 100 MB
 MAX_PROCESSING_TIME = 30  # seconds
 
 # Use streaming mode for large files
-service = PngConform::Services::ValidationService.new
+service = Eikopixel::Png::Services::ValidationService.new
 result = service.validate_file(path, streaming: true)
 ```
 
@@ -97,7 +97,7 @@ def process_uploaded_file(uploaded_file)
     end
 
     # Validate the file
-    service = PngConform::Services::ValidationService.new
+    service = Eikopixel::Png::Services::ValidationService.new
     result = service.validate_file(temp_path)
 
     # Process result...
@@ -118,7 +118,7 @@ end
 
 ### File Parsing
 
-PngConform uses BinData for binary parsing, which is a well-tested library. However:
+Eikopixel::Png uses BinData for binary parsing, which is a well-tested library. However:
 
 - **Large files**: Set reasonable file size limits to prevent resource exhaustion
 - **Malformed files**: The library handles malformed files gracefully, but very complex files may consume significant memory
@@ -138,10 +138,10 @@ Security updates will be released as soon as possible after a vulnerability is c
 
 ## Acknowledgments
 
-We appreciate the security research community's efforts to improve the security of PngConform. Security researchers who responsibly disclose vulnerabilities will be credited in:
+We appreciate the security research community's efforts to improve the security of Eikopixel::Png. Security researchers who responsibly disclose vulnerabilities will be credited in:
 
 - Security advisory
 - CHANGELOG.md
 - This document (if desired)
 
-Thank you for helping keep PngConform and its users safe!
+Thank you for helping keep Eikopixel::Png and its users safe!

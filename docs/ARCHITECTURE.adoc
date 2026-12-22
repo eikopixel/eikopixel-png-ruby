@@ -1,8 +1,8 @@
-= PngConform Architecture
+= Eikopixel::Png Architecture
 
 == Overview
 
-PngConform is a pure Ruby implementation of PNG/MNG/JNG validity checking with profile support. The architecture follows strict object-oriented principles, MECE (Mutually Exclusive, Collectively Exhaustive) design, and separation of concerns.
+Eikopixel::Png is a pure Ruby implementation of PNG/MNG/JNG validity checking with profile support. The architecture follows strict object-oriented principles, MECE (Mutually Exclusive, Collectively Exhaustive) design, and separation of concerns.
 
 == Core Architectural Principles
 
@@ -109,13 +109,13 @@ Clear boundaries between:
 
 == Module Structure
 
-=== Top-Level Module: `PngConform`
+=== Top-Level Module: `Eikopixel::Png`
 
-All classes are namespaced under `PngConform` to avoid pollution of global namespace.
+All classes are namespaced under `Eikopixel::Png` to avoid pollution of global namespace.
 
 [source,ruby]
 ----
-module PngConform
+module Eikopixel::Png
   # Binary parsing layer
   module BinData
     class PngFile < ::BinData::Record
@@ -196,7 +196,7 @@ end
 
 === Binary Parsing Layer
 
-==== `PngConform::BinData::PngFile`
+==== `Eikopixel::Png::BinData::PngFile`
 
 *Responsibility*: Binary structure definition for PNG files
 
@@ -206,7 +206,7 @@ end
 * Chunk sequence structure
 * Endianness handling
 
-==== `PngConform::BinData::ChunkStructure`
+==== `Eikopixel::Png::BinData::ChunkStructure`
 
 *Responsibility*: Generic chunk binary structure
 
@@ -217,7 +217,7 @@ end
 * Data field (variable)
 * CRC field (4 bytes)
 
-==== `PngConform::Readers::StreamingReader`
+==== `Eikopixel::Png::Readers::StreamingReader`
 
 *Responsibility*: Memory-efficient chunk-by-chunk reading
 
@@ -227,7 +227,7 @@ end
 * Minimal memory footprint
 * Suitable for large files
 
-==== `PngConform::Readers::FullLoadReader`
+==== `Eikopixel::Png::Readers::FullLoadReader`
 
 *Responsibility*: Load entire file into memory
 
@@ -239,7 +239,7 @@ end
 
 === Domain Model Layer
 
-==== `PngConform::Models::Chunk`
+==== `Eikopixel::Png::Models::Chunk`
 
 *Responsibility*: Domain representation of a PNG chunk
 
@@ -254,7 +254,7 @@ end
 * `crc_valid`: Boolean (calculated)
 * `position`: Integer (file offset)
 
-==== `PngConform::Models::Result`
+==== `Eikopixel::Png::Models::Result`
 
 *Responsibility*: Validation result aggregation
 
@@ -269,7 +269,7 @@ end
 * `valid`: Boolean (overall validity)
 * `profile`: Profile (validation profile used)
 
-==== `PngConform::Models::ValidationError`
+==== `Eikopixel::Png::Models::ValidationError`
 
 *Responsibility*: Single validation error/warning
 
@@ -292,7 +292,7 @@ from that object (`#detail_lines`, `#human_lines`). The legacy readers and
 the five-field `errors` JSON entries are compatibility aliases for one
 transition; see `docs/CLI_OPTIONS.adoc`.
 
-==== `PngConform::Models::Profile`
+==== `Eikopixel::Png::Models::Profile`
 
 *Responsibility*: Validation profile configuration
 
@@ -308,7 +308,7 @@ transition; see `docs/CLI_OPTIONS.adoc`.
 
 === Business Logic Layer
 
-==== `PngConform::Validators::Base`
+==== `Eikopixel::Png::Validators::Base`
 
 *Responsibility*: Common validator interface and utilities
 
@@ -332,7 +332,7 @@ class Base
 end
 ----
 
-==== `PngConform::Validators::Critical::IhdrValidator`
+==== `Eikopixel::Png::Validators::Critical::IhdrValidator`
 
 *Responsibility*: IHDR chunk validation
 
@@ -349,7 +349,7 @@ end
 * Interlace method = 0 or 1
 * Must be first chunk after signature
 
-==== `PngConform::Services::ValidationService`
+==== `Eikopixel::Png::Services::ValidationService`
 
 *Responsibility*: Orchestrate validation workflow
 
@@ -380,7 +380,7 @@ class ValidationService
 end
 ----
 
-==== `PngConform::Services::ChunkRegistry`
+==== `Eikopixel::Png::Services::ChunkRegistry`
 
 *Responsibility*: Map chunk types to validators
 
@@ -406,7 +406,7 @@ end
 
 === Presentation Layer
 
-==== `PngConform::Reporters::PngcheckReporter`
+==== `Eikopixel::Png::Reporters::PngcheckReporter`
 
 *Responsibility*: Format output to match pngcheck exactly
 
@@ -430,7 +430,7 @@ class PngcheckReporter
 end
 ----
 
-==== `PngConform::CLI`
+==== `Eikopixel::Png::CLI`
 
 *Responsibility*: Command-line interface
 
@@ -622,7 +622,7 @@ The architecture supports extension through:
 
 [source]
 ----
-lib/png_conform/
+lib/eikopixel/png/
 ├── version.rb
 ├── cli.rb
 ├── bindata/
