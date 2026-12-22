@@ -5,9 +5,9 @@ name: PNG reader regressions
     - cron: "17 3 * * *"
   pull_request:
     paths:
-      - "lib/png_conform/readers/**"
+      - "lib/eikopixel/png/readers/**"
       - "spec/fuzz/**"
-      - "spec/png_conform/fuzz/**"
+      - "spec/eikopixel/png/fuzz/**"
       - "spec/support/png_fuzz.rb"
       - "spec/support/chunk_mutator.rb"
       - ".github/workflows/fuzz.yml"
@@ -35,5 +35,5 @@ jobs:
         run: >-
           bundle exec rspec
           spec/fuzz/chunk_walk_fuzz_spec.rb
-          spec/png_conform/fuzz/chunk_fuzz_spec.rb
+          spec/eikopixel/png/fuzz/chunk_fuzz_spec.rb
           spec/integration/idat_output_limit_spec.rb

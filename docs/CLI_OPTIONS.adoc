@@ -11,7 +11,7 @@ Comprehensive reference for all command-line interface options, Ruby API methods
 All CLI commands follow the pattern:
 [source,shell]
 ----
-png_conform COMMAND [OPTIONS] [ARGUMENTS]
+eikopixel-png COMMAND [OPTIONS] [ARGUMENTS]
 ----
 
 === Commands
@@ -27,7 +27,7 @@ Commands are mutually exclusive - use exactly one per invocation.
 **Syntax**:
 [source,shell]
 ----
-png_conform check [OPTIONS] FILE [FILE...]
+eikopixel-png check [OPTIONS] FILE [FILE...]
 ----
 
 **Arguments**:
@@ -41,7 +41,7 @@ png_conform check [OPTIONS] FILE [FILE...]
 **Syntax**:
 [source,shell]
 ----
-png_conform list
+eikopixel-png list
 ----
 
 **Arguments**: None
@@ -53,7 +53,7 @@ png_conform list
 **Syntax**:
 [source,shell]
 ----
-png_conform version
+eikopixel-png version
 ----
 
 **Arguments**: None
@@ -78,8 +78,8 @@ Output format selection
 **Example**:
 [source,shell]
 ----
-png_conform check --format yaml image.png
-png_conform check --format json image.png
+eikopixel-png check --format yaml image.png
+eikopixel-png check --format json image.png
 ----
 
 ==== Verbosity Options
@@ -92,7 +92,7 @@ Display chunk-level information
 **Example**:
 [source,shell]
 ----
-png_conform check --verbose image.png
+eikopixel-png check --verbose image.png
 # Shows: chunk list with offsets and sizes
 ----
 
@@ -102,7 +102,7 @@ Display detailed chunk data including filters
 **Example**:
 [source,shell]
 ----
-png_conform check --very-verbose image.png
+eikopixel-png check --very-verbose image.png
 # Shows: chunks + filter details
 ----
 
@@ -112,7 +112,7 @@ Suppress all output except errors
 **Example**:
 [source,shell]
 ----
-png_conform check --quiet images/*.png
+eikopixel-png check --quiet images/*.png
 # Only shows files with errors
 ----
 
@@ -128,7 +128,7 @@ Disable colored output
 **Example**:
 [source,shell]
 ----
-png_conform check --no-color image.png
+eikopixel-png check --no-color image.png
 ----
 
 `-p, --palette`::
@@ -137,7 +137,7 @@ Display palette, transparency, and histogram chunks
 **Example**:
 [source,shell]
 ----
-png_conform check --palette indexed.png
+eikopixel-png check --palette indexed.png
 ----
 
 `-t, --text`::
@@ -146,7 +146,7 @@ Display text chunk contents
 **Example**:
 [source,shell]
 ----
-png_conform check --text image.png
+eikopixel-png check --text image.png
 # Shows: tEXt, zTXt, iTXt chunks
 ----
 
@@ -167,8 +167,8 @@ Use specific validation profile
 **Example**:
 [source,shell]
 ----
-png_conform check --profile web image.png
-png_conform check --profile print document.png
+eikopixel-png check --profile web image.png
+eikopixel-png check --profile print document.png
 ----
 
 `--strict`::
@@ -190,7 +190,7 @@ Show resolution and Retina analysis
 **Example**:
 [source,shell]
 ----
-png_conform check --resolution icon@2x.png
+eikopixel-png check --resolution icon@2x.png
 ----
 
 `--optimize`::
@@ -203,7 +203,7 @@ Show file size optimization suggestions
 **Example**:
 [source,shell]
 ----
-png_conform check --optimize large-photo.png
+eikopixel-png check --optimize large-photo.png
 ----
 
 `--metrics`::
@@ -216,7 +216,7 @@ Display comprehensive metrics
 **Example**:
 [source,shell]
 ----
-png_conform check --metrics --format json image.png
+eikopixel-png check --metrics --format json image.png
 ----
 
 `--mobile-ready`::
@@ -227,7 +227,7 @@ Check mobile and Retina readiness
 **Example**:
 [source,shell]
 ----
-png_conform check --mobile-ready app-icon.png
+eikopixel-png check --mobile-ready app-icon.png
 ----
 
 ==== Option Combinations
@@ -237,25 +237,25 @@ png_conform check --mobile-ready app-icon.png
 **Quiet mode** (errors only):
 [source,shell]
 ----
-png_conform check -q images/*.png
+eikopixel-png check -q images/*.png
 ----
 
 **Comprehensive analysis**:
 [source,shell]
 ----
-png_conform check --verbose --metrics --resolution image.png
+eikopixel-png check --verbose --metrics --resolution image.png
 ----
 
 **CI/CD mode**:
 [source,shell]
 ----
-png_conform check --format json --metrics images/*.png > report.json
+eikopixel-png check --format json --metrics images/*.png > report.json
 ----
 
 **Mobile development**:
 [source,shell]
 ----
-png_conform check --mobile-ready icons/*.png
+eikopixel-png check --mobile-ready icons/*.png
 ----
 
 ===== Invalid Combinations
@@ -263,14 +263,14 @@ png_conform check --mobile-ready icons/*.png
 **Conflicting verbosity**:
 [source,shell]
 ----
-png_conform check -q -v image.png
+eikopixel-png check -q -v image.png
 # Warning: --quiet and --verbose are mutually exclusive, using --quiet
 ----
 
 **Conflicting formats**:
 [source,shell]
 ----
-png_conform check --format yaml --format json image.png
+eikopixel-png check --format yaml --format json image.png
 # Error: Only one format allowed
 ----
 
@@ -308,7 +308,7 @@ The `filename` member is the path as given on the command line.
 ====
 [source,shell]
 ----
-$ png_conform check --format json corrupted.png
+$ eikopixel-png check --format json corrupted.png
 ----
 // structured-json-example
 [source,json]
@@ -382,7 +382,7 @@ For one documented transition (from this release until `lens_core` freezes
 v1 and a later release removes them) the legacy surface is kept alongside the
 diagnostics:
 
-* Ruby readers on `PngConform::Models::ValidationError`: `severity`,
+* Ruby readers on `Eikopixel::Png::Models::ValidationError`: `severity`,
   `message`, `chunk_type`, `chunk_offset`, `error_type`, `expected`, `actual`,
   plus the `[]` hash-style reader and `to_s`.
 * JSON/YAML `errors` array: `severity` and `message` always; `chunk_type`,
@@ -416,10 +416,10 @@ Main entry point for validation.
 
 [source,ruby]
 ----
-require "png_conform"
+require "eikopixel-png"
 
 # Validate a file
-service = PngConform::Services::ValidationService.new
+service = Eikopixel::Png::Services::ValidationService.new
 result = service.validate_file("image.png")
 
 # Check if valid
@@ -442,7 +442,7 @@ Class method for quick validation
 **Example**:
 [source,ruby]
 ----
-result = PngConform::Services::ValidationService.validate_file("image.png")
+result = Eikopixel::Png::Services::ValidationService.validate_file("image.png")
 ----
 
 `ValidationService#validate`::
@@ -453,8 +453,8 @@ Instance method for validation with reader
 **Example**:
 [source,ruby]
 ----
-reader = PngConform::Readers::StreamingReader.new("image.png")
-service = PngConform::Services::ValidationService.new(reader)
+reader = Eikopixel::Png::Readers::StreamingReader.new("image.png")
+service = Eikopixel::Png::Services::ValidationService.new(reader)
 result = service.validate
 ----
 
@@ -547,7 +547,7 @@ Analyzers compute specific analysis from validation results.
 
 [source,ruby]
 ----
-analyzer = PngConform::Analyzers::ResolutionAnalyzer.new(file_analysis)
+analyzer = Eikopixel::Png::Analyzers::ResolutionAnalyzer.new(file_analysis)
 analysis = analyzer.analyze
 
 # Access Retina info
@@ -560,7 +560,7 @@ puts "iOS: #{retina[:ios_asset_catalog].join(', ')}"
 
 [source,ruby]
 ----
-analyzer = PngConform::Analyzers::OptimizationAnalyzer.new(file_analysis)
+analyzer = Eikopixel::Png::Analyzers::OptimizationAnalyzer.new(file_analysis)
 analysis = analyzer.analyze
 
 # Get suggestions
@@ -574,7 +574,7 @@ end
 
 [source,ruby]
 ----
-analyzer = PngConform::Analyzers::MetricsAnalyzer.new(file_analysis)
+analyzer = Eikopixel::Png::Analyzers::MetricsAnalyzer.new(file_analysis)
 metrics = analyzer.analyze
 
 # Access metrics
@@ -590,7 +590,7 @@ puts "Chunks: #{metrics[:chunks][:total_count]}"
 result1 = service.validate_file("before.png")
 result2 = service.validate_file("after.png")
 
-analyzer = PngConform::Analyzers::ComparisonAnalyzer.new(result1, result2)
+analyzer = Eikopixel::Png::Analyzers::ComparisonAnalyzer.new(result1, result2)
 comparison = analyzer.analyze
 
 # Check differences
@@ -617,7 +617,7 @@ Set default validation profile
 [source,shell]
 ----
 export PNGCONFORM_DEFAULT_PROFILE=web
-png_conform check image.png  # Uses web profile
+eikopixel-png check image.png  # Uses web profile
 ----
 
 `PNGCONFORM_COLOR`::
@@ -631,7 +631,7 @@ Enable/disable colored output
 [source,shell]
 ----
 export PNGCONFORM_COLOR=false
-png_conform check image.png  # No colors
+eikopixel-png check image.png  # No colors
 ----
 
 `PNGCONFORM_FORMAT`::
@@ -645,7 +645,7 @@ Set default output format
 [source,shell]
 ----
 export PNGCONFORM_FORMAT=json
-png_conform check image.png  # JSON output
+eikopixel-png check image.png  # JSON output
 ----
 
 == Option Precedence
@@ -669,7 +669,7 @@ When the same option is specified multiple ways, precedence is:
 export PNGCONFORM_FORMAT=yaml
 
 # Command-line flag overrides
-png_conform check --format json image.png
+eikopixel-png check --format json image.png
 # Output: JSON (flag wins)
 ----
 ====
@@ -678,7 +678,7 @@ png_conform check --format json image.png
 
 === General
 
-PngConform uses standard Unix exit codes.
+Eikopixel::Png uses standard Unix exit codes.
 
 === Exit Code Values
 
@@ -698,7 +698,7 @@ Usage error - invalid command or options
 [source,shell]
 ----
 #!/bin/bash
-png_conform check image.png
+eikopixel-png check image.png
 if [ $? -eq 0 ]; then
   echo "Valid"
 else
@@ -896,7 +896,7 @@ Determines which analysis to perform:
 
 [source]
 ----
-PngConform
+Eikopixel::Png
 ├── Services
 │   ├── ValidationService
 │   └── ProfileManager
@@ -987,10 +987,10 @@ Generate formatted output
 [source,shell]
 ----
 # Validation
-png_conform check --profile web --optimize images/*.png
+eikopixel-png check --profile web --optimize images/*.png
 
 # Get metrics for CI
-png_conform check --format json --metrics images/*.png > metrics.json
+eikopixel-png check --format json --metrics images/*.png > metrics.json
 ----
 
 ==== Mobile Development
@@ -998,10 +998,10 @@ png_conform check --format json --metrics images/*.png > metrics.json
 [source,shell]
 ----
 # Check Retina readiness
-png_conform check --mobile-ready icons/*.png
+eikopixel-png check --mobile-ready icons/*.png
 
 # Verify icon sizes
-png_conform check --resolution icon@2x.png
+eikopixel-png check --resolution icon@2x.png
 ----
 
 ==== Quality Assurance
@@ -1009,11 +1009,11 @@ png_conform check --resolution icon@2x.png
 [source,shell]
 ----
 # Comprehensive validation
-png_conform check -vv --metrics test-images/*.png
+eikopixel-png check -vv --metrics test-images/*.png
 
 # Compare before/after
-png_conform check original.png
-png_conform check optimized.png
+eikopixel-png check original.png
+eikopixel-png check optimized.png
 ----
 
 ==== Print Production
@@ -1021,7 +1021,7 @@ png_conform check optimized.png
 [source,shell]
 ----
 # Check print readiness
-png_conform check --profile print --resolution document.png
+eikopixel-png check --profile print --resolution document.png
 ----
 
 ==== Archival
@@ -1029,11 +1029,11 @@ png_conform check --profile print --resolution document.png
 [source,shell]
 ----
 # Verify complete metadata
-png_conform check --profile archive -t archive/*.png
+eikopixel-png check --profile archive -t archive/*.png
 ----
 
 == See Also
 
-* link:../README.adoc[PngConform Documentation]
+* link:../README.adoc[Eikopixel::Png Documentation]
 * link:CHUNK_TYPES.adoc[Chunk Types Reference]
 * link:COMPATIBILITY.adoc[Tool Compatibility]

@@ -2,7 +2,7 @@
 
 module PngSuite
   module Helpers
-    # Helper for comparing png_conform output with pngcheck expectations
+    # Helper for comparing eikopixel-png output with pngcheck expectations
     class OutputMatcher
       attr_reader :fixture_path, :expected_output_path
 
@@ -16,7 +16,7 @@ module PngSuite
       end
 
       def actual_output
-        @actual_output ||= run_png_conform
+        @actual_output ||= run_eikopixel_png
       end
 
       def expected_output
@@ -29,7 +29,7 @@ module PngSuite
 
       def failure_message
         <<~MSG
-          Expected png_conform output to match pngcheck output for #{File.basename(@fixture_path)}
+          Expected eikopixel-png output to match pngcheck output for #{File.basename(@fixture_path)}
 
           Expected:
           #{expected_output}
@@ -47,9 +47,9 @@ module PngSuite
 
       private
 
-      def run_png_conform
-        # Run png_conform CLI command with 'check' subcommand
-        exe_path = File.expand_path("../../../exe/png_conform", __dir__)
+      def run_eikopixel_png
+        # Run eikopixel-png CLI command with 'check' subcommand
+        exe_path = File.expand_path("../../../exe/eikopixel-png", __dir__)
         output = `#{exe_path} check #{@fixture_path} 2>&1`
         output.strip
       end

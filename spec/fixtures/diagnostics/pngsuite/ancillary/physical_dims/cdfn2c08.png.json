@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "producer": {
-    "name": "png_conform",
-    "version": "0.1.9"
+    "name": "eikopixel-png",
+    "version": "0.2.0"
   },
   "profile": {
     "id": "png",

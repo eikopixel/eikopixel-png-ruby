@@ -11,7 +11,7 @@ namespace :golden_reports do
   desc "Regenerate YAML and JSON reporter goldens (review byte changes before committing)"
   task :regenerate do
     sh({ "REGENERATE_REPORT_GOLDENS" => "1" }, "bundle", "exec", "rspec",
-       "spec/png_conform/golden_reports_spec.rb")
+       "spec/eikopixel/png/golden_reports_spec.rb")
   end
 end
 

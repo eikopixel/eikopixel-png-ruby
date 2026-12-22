@@ -2,7 +2,7 @@
 
 == Purpose
 
-Complete reference of all PNG, MNG, JNG, and APNG chunk types validated by PngConform.
+Complete reference of all PNG, MNG, JNG, and APNG chunk types validated by Eikopixel::Png.
 
 == PNG Critical Chunks
 
@@ -487,6 +487,6 @@ All chunks must:
 
 == See Also
 
-* link:../README.adoc[PngConform Documentation]
+* link:../README.adoc[Eikopixel::Png Documentation]
 * link:COMPATIBILITY.adoc[Tool Compatibility]
 * link:CLI_OPTIONS.adoc[CLI Options Reference]

@@ -1,0 +1,19 @@
+# frozen_string_literal: true
+
+require_relative "base_reporter"
+require_relative "../yaml_io"
+
+module Eikopixel
+  module Png
+    module Reporters
+      # YAML reporter - outputs complete file analysis in YAML format
+      # Proper Model → Formatter pattern
+      # Receives FileAnalysis model and formats it (no analysis done here)
+      class YamlReporter < BaseReporter
+        def report(file_analysis)
+          write_line(Eikopixel::Png::YamlIO.dump(file_analysis.to_h))
+        end
+      end
+    end
+  end
+end

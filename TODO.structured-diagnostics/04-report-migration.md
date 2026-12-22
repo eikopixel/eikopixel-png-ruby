@@ -6,7 +6,7 @@ Make the canonical diagnostic the only source for public machine and human outpu
 
 ## Work
 
-- Update `PngConform::Models::ValidationResult` and `FileAnalysis#to_h` to expose the shared diagnostic projection without rebuilding or discarding fields. Add the upstream schema version at the contract-defined report location.
+- Update `Eikopixel::Png::Models::ValidationResult` and `FileAnalysis#to_h` to expose the shared diagnostic projection without rebuilding or discarding fields. Add the upstream schema version at the contract-defined report location.
 - Update `JsonReporter` and `YamlReporter` to serialize that projection with stable diagnostic ordering and explicit absent-field policy. Normalize or omit volatile timestamps and host-specific paths as prescribed by the shared contract.
 - Update `TextReporter`, `SummaryReporter`, `VerboseReporter`, `VeryVerboseReporter`, `QuietReporter`, and `ColorReporter` to call the diagnostic’s human renderer, with reporter-specific filtering/color outside the diagnostic model.
 - Preserve check-command exit behavior: error-severity diagnostics make a result invalid; warnings/info do not. Keep missing-file and unexpected-process failures on the operational error path.
@@ -27,14 +27,14 @@ Make the canonical diagnostic the only source for public machine and human outpu
 - The documented examples match executable reporter output, identify every compatibility alias, define the transition boundary, and state the schema version.
 
 ```bash
-bundle exec rspec spec/png_conform/models/validation_error_spec.rb \
-  spec/png_conform/models/validation_result_spec.rb \
-  spec/png_conform/models/file_analysis_spec.rb \
-  spec/png_conform/reporters \
-  spec/png_conform/commands/check_command_spec.rb
+bundle exec rspec spec/eikopixel/png/models/validation_error_spec.rb \
+  spec/eikopixel/png/models/validation_result_spec.rb \
+  spec/eikopixel/png/models/file_analysis_spec.rb \
+  spec/eikopixel/png/reporters \
+  spec/eikopixel/png/commands/check_command_spec.rb
 ```
 
 ## Status
 
 State: done
-PR: https://github.com/claricle/png_conform/pull/19
+PR: https://github.com/eikopixel/eikopixel-png-ruby/pull/19

@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 require "spec_helper"
-require "png_conform/reporters/summary_reporter"
+require "eikopixel/png/reporters/summary_reporter"
 
 RSpec.describe "iDOT Chunk Validation Integration" do
   let(:fixture_dir) { File.join(__dir__, "../fixtures/idot") }
@@ -10,7 +10,7 @@ RSpec.describe "iDOT Chunk Validation Integration" do
     it "validates iDOT chunk in white-10x10-screenshot.png" do
       file_path = File.join(fixture_dir, "white-10x10-screenshot.png")
 
-      result = PngConform::Services::ValidationService.validate_file(file_path)
+      result = Eikopixel::Png::Services::ValidationService.validate_file(file_path)
 
       expect(result.valid?).to be true
       expect(result.error_messages).to be_empty
@@ -29,7 +29,7 @@ RSpec.describe "iDOT Chunk Validation Integration" do
     it "validates file without iDOT chunk (white-10x10-noalpha.png)" do
       file_path = File.join(fixture_dir, "white-10x10-noalpha.png")
 
-      result = PngConform::Services::ValidationService.validate_file(file_path)
+      result = Eikopixel::Png::Services::ValidationService.validate_file(file_path)
 
       expect(result.valid?).to be true
 
@@ -42,7 +42,7 @@ RSpec.describe "iDOT Chunk Validation Integration" do
     it "validates iDOT chunk in name-screenshot.png" do
       file_path = File.join(fixture_dir, "name-screenshot.png")
 
-      result = PngConform::Services::ValidationService.validate_file(file_path)
+      result = Eikopixel::Png::Services::ValidationService.validate_file(file_path)
 
       expect(result.valid?).to be true
 
@@ -54,7 +54,7 @@ RSpec.describe "iDOT Chunk Validation Integration" do
     it "validates file from iPhone (iphone-180x181-screenshot.png)" do
       file_path = File.join(fixture_dir, "iphone-180x181-screenshot.png")
 
-      result = PngConform::Services::ValidationService.validate_file(file_path)
+      result = Eikopixel::Png::Services::ValidationService.validate_file(file_path)
 
       expect(result.valid?).to be true
 
@@ -67,7 +67,7 @@ RSpec.describe "iDOT Chunk Validation Integration" do
     it "properly decodes iDOT chunk data" do
       file_path = File.join(fixture_dir, "white-10x10-screenshot.png")
 
-      result = PngConform::Services::ValidationService.validate_file(file_path)
+      result = Eikopixel::Png::Services::ValidationService.validate_file(file_path)
 
       # Check that info messages include iDOT data
       info_messages = result.errors.select { |e| e.severity == "info" }
@@ -81,7 +81,7 @@ RSpec.describe "iDOT Chunk Validation Integration" do
   describe "iDOT chunk ordering validation" do
     it "ensures iDOT appears before IDAT in files with iDOT" do
       Dir.glob(File.join(fixture_dir, "*.png")).each do |file_path|
-        result = PngConform::Services::ValidationService.validate_file(file_path)
+        result = Eikopixel::Png::Services::ValidationService.validate_file(file_path)
 
         chunk_types = result.chunks.map(&:type)
         next unless chunk_types.include?("iDOT")
@@ -98,7 +98,7 @@ RSpec.describe "iDOT Chunk Validation Integration" do
   describe "iDOT chunk length validation" do
     it "ensures all iDOT chunks are exactly 28 bytes" do
       Dir.glob(File.join(fixture_dir, "*.png")).each do |file_path|
-        result = PngConform::Services::ValidationService.validate_file(file_path)
+        result = Eikopixel::Png::Services::ValidationService.validate_file(file_path)
 
         idot_chunks = result.chunks.select { |c| c.type == "iDOT" }
         next if idot_chunks.empty?
@@ -116,9 +116,9 @@ RSpec.describe "iDOT Chunk Validation Integration" do
      ["iphone-180x181-screenshot.png", 31_921, -76.8]].each do |filename, size, ratio|
       it "preserves the compression ratio in the summary for #{filename}" do
         file_path = File.join(fixture_dir, filename)
-        result = PngConform::Services::ValidationService.validate_file(file_path)
+        result = Eikopixel::Png::Services::ValidationService.validate_file(file_path)
         output = StringIO.new
-        reporter = PngConform::Reporters::SummaryReporter.new(output, colorize: false)
+        reporter = Eikopixel::Png::Reporters::SummaryReporter.new(output, colorize: false)
         reporter.report(result)
 
         expect(result).to be_valid
@@ -130,10 +130,10 @@ RSpec.describe "iDOT Chunk Validation Integration" do
     it "generates proper summary report for iDOT chunk" do
       file_path = File.join(fixture_dir, "white-10x10-screenshot.png")
 
-      result = PngConform::Services::ValidationService.validate_file(file_path)
+      result = Eikopixel::Png::Services::ValidationService.validate_file(file_path)
 
       output_io = StringIO.new
-      reporter = PngConform::Reporters::ReporterFactory.create(
+      reporter = Eikopixel::Png::Reporters::ReporterFactory.create(
         format: "text",
         verbosity: :summary,
         colorize: false,

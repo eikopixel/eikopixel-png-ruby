@@ -4,12 +4,12 @@ require "spec_helper"
 require_relative "../support/format_file_builder"
 
 RSpec.describe "MNG Validation Integration" do
-  let(:builder) { PngConform::Spec::FormatFileBuilder }
+  let(:builder) { Eikopixel::Png::Spec::FormatFileBuilder }
   let(:fixture_dir) { File.join(__dir__, "../fixtures/mng") }
 
   def analyze(bytes, &block)
     builder.with_file(bytes, ".mng") do |path|
-      result = PngConform::Services::ValidationService.validate_file(path).validation_result
+      result = Eikopixel::Png::Services::ValidationService.validate_file(path).validation_result
       yield(result)
     end
   end
@@ -61,7 +61,7 @@ RSpec.describe "MNG Validation Integration" do
   it "validates every checked-in MNG fixture to its declared validity" do
     fixtures = YAML.safe_load_file(File.join(fixture_dir, "fixtures.yml"))["fixtures"]
     fixtures.each do |fixture|
-      result = PngConform::Services::ValidationService
+      result = Eikopixel::Png::Services::ValidationService
         .validate_file(File.join(fixture_dir, fixture["file"])).validation_result
       expect(result.valid?).to eq(fixture["expected_validity"] == "valid"), fixture["file"]
       expect(result.file_type).to eq("MNG")

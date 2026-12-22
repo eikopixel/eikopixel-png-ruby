@@ -39,4 +39,4 @@ bundle exec rubocop
 ## Status
 
 State: done
-PR: https://github.com/claricle/png_conform/pull/12
+PR: https://github.com/eikopixel/eikopixel-png-ruby/pull/12

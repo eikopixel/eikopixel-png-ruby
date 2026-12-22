@@ -10,14 +10,14 @@
 # This cop supports safe autocorrection (--autocorrect).
 Gemspec/RequireMFA:
   Exclude:
-    - 'png_conform.gemspec'
+    - 'eikopixel-png.gemspec'
 
 # Offense count: 1
 # This cop supports safe autocorrection (--autocorrect).
 # Configuration parameters: AllowForAlignment, AllowBeforeTrailingComments, ForceEqualSignAlignment.
 Layout/ExtraSpacing:
   Exclude:
-    - 'spec/png_conform/validators/ancillary/bkgd_validator_spec.rb'
+    - 'spec/eikopixel/png/validators/ancillary/bkgd_validator_spec.rb'
 
 # Offense count: 1
 # This cop supports safe autocorrection (--autocorrect).
@@ -25,7 +25,7 @@ Layout/ExtraSpacing:
 # SupportedStyles: normal, indented_internal_methods
 Layout/IndentationConsistency:
   Exclude:
-    - 'png_conform.gemspec'
+    - 'eikopixel-png.gemspec'
 
 # Offense count: 6
 # This cop supports safe autocorrection (--autocorrect).
@@ -33,7 +33,7 @@ Layout/IndentationConsistency:
 # SupportedStyles: aligned, indented
 Layout/LineEndStringConcatenationIndentation:
   Exclude:
-    - 'lib/png_conform/analyzers/optimization_analyzer.rb'
+    - 'lib/eikopixel/png/analyzers/optimization_analyzer.rb'
 
 # Offense count: 263
 # This cop supports safe autocorrection (--autocorrect).
@@ -47,7 +47,7 @@ Layout/LineLength:
 # Configuration parameters: AllowInHeredoc.
 Layout/TrailingWhitespace:
   Exclude:
-    - 'spec/png_conform/validators/ancillary/bkgd_validator_spec.rb'
+    - 'spec/eikopixel/png/validators/ancillary/bkgd_validator_spec.rb'
 
 # Offense count: 14
 # This cop supports safe autocorrection (--autocorrect).
@@ -55,38 +55,38 @@ Lint/AmbiguousOperatorPrecedence:
   Exclude:
     - 'benchmarks/lib/benchmark_runner.rb'
     - 'benchmarks/lib/report_generator.rb'
-    - 'lib/png_conform/services/result_builder.rb'
-    - 'lib/png_conform/services/zlib_validator.rb'
-    - 'lib/png_conform/validators/critical/ihdr_validator.rb'
+    - 'lib/eikopixel/png/services/result_builder.rb'
+    - 'lib/eikopixel/png/services/zlib_validator.rb'
+    - 'lib/eikopixel/png/validators/critical/ihdr_validator.rb'
 
 # Offense count: 1
 Lint/BinaryOperatorWithIdenticalOperands:
   Exclude:
-    - 'lib/png_conform/validators/ancillary/itxt_validator.rb'
+    - 'lib/eikopixel/png/validators/ancillary/itxt_validator.rb'
 
 # Offense count: 7
 # Configuration parameters: IgnoreLiteralBranches, IgnoreConstantBranches, IgnoreDuplicateElseBranch.
 Lint/DuplicateBranch:
   Exclude:
-    - 'lib/png_conform/reporters/reporter_factory.rb'
-    - 'lib/png_conform/services/zlib_validator.rb'
-    - 'lib/png_conform/validators/ancillary/sbit_validator.rb'
+    - 'lib/eikopixel/png/reporters/reporter_factory.rb'
+    - 'lib/eikopixel/png/services/zlib_validator.rb'
+    - 'lib/eikopixel/png/validators/ancillary/sbit_validator.rb'
     - 'spec/pngsuite/helpers/semantic_validator.rb'
 
 # Offense count: 1
 # Configuration parameters: AllowComments, AllowEmptyLambdas.
 Lint/EmptyBlock:
   Exclude:
-    - 'spec/png_conform/validators/ancillary/bkgd_validator_spec.rb'
+    - 'spec/eikopixel/png/validators/ancillary/bkgd_validator_spec.rb'
 
 # Offense count: 4
 # Configuration parameters: AllowedParentClasses.
 Lint/MissingSuper:
   Exclude:
-    - 'lib/png_conform/pipelines/stages/analysis_stage.rb'
-    - 'lib/png_conform/pipelines/stages/chunk_validation_stage.rb'
-    - 'lib/png_conform/pipelines/stages/sequence_validation_stage.rb'
-    - 'lib/png_conform/pipelines/stages/signature_validation_stage.rb'
+    - 'lib/eikopixel/png/pipelines/stages/analysis_stage.rb'
+    - 'lib/eikopixel/png/pipelines/stages/chunk_validation_stage.rb'
+    - 'lib/eikopixel/png/pipelines/stages/sequence_validation_stage.rb'
+    - 'lib/eikopixel/png/pipelines/stages/signature_validation_stage.rb'
 
 # Offense count: 124
 # Configuration parameters: AllowedMethods, AllowedPatterns, CountRepeatedAttributes, Max.
@@ -132,7 +132,7 @@ Naming/PredicateMethod:
 # AllowedIdentifiers: TLS1_1, TLS1_2, capture3, iso8601, rfc1123_date, rfc822, rfc2822, rfc3339, x86_64
 Naming/VariableNumber:
   Exclude:
-    - 'lib/png_conform/validators/critical/plte_validator.rb'
+    - 'lib/eikopixel/png/validators/critical/plte_validator.rb'
 
 # Offense count: 1
 # Configuration parameters: MinSize.
@@ -145,7 +145,7 @@ Performance/CollectionLiteralInLoop:
 Performance/MapCompact:
   Exclude:
     - 'benchmarks/lib/metrics_collector.rb'
-    - 'lib/png_conform/services/file_signature.rb'
+    - 'lib/eikopixel/png/services/file_signature.rb'
 
 # Offense count: 70
 # Configuration parameters: Prefixes, AllowedPatterns.
@@ -166,7 +166,7 @@ RSpec/ExampleLength:
 # Offense count: 1
 RSpec/MultipleDescribes:
   Exclude:
-    - 'spec/png_conform/validators/base_validator_spec.rb'
+    - 'spec/eikopixel/png/validators/base_validator_spec.rb'
 
 # Offense count: 378
 RSpec/MultipleExpectations:
@@ -181,15 +181,15 @@ RSpec/MultipleMemoizedHelpers:
 # This cop supports unsafe autocorrection (--autocorrect-all).
 RSpec/Output:
   Exclude:
-    - 'spec/png_conform/validators/ancillary/bkgd_validator_spec.rb'
+    - 'spec/eikopixel/png/validators/ancillary/bkgd_validator_spec.rb'
 
 # Offense count: 2
 # Configuration parameters: CustomTransform, IgnoreMethods, IgnoreMetadata, InflectorPath, EnforcedInflector.
 # SupportedInflectors: default, active_support
 RSpec/SpecFilePathFormat:
   Exclude:
-    - 'spec/png_conform/bindata/chunk_structure_spec.rb'
-    - 'spec/png_conform/bindata/png_file_spec.rb'
+    - 'spec/eikopixel/png/bindata/chunk_structure_spec.rb'
+    - 'spec/eikopixel/png/bindata/png_file_spec.rb'
 
 # Offense count: 44
 # Configuration parameters: IgnoreNameless, IgnoreSymbolicNames.
@@ -200,20 +200,20 @@ RSpec/VerifiedDoubles:
 # This cop supports unsafe autocorrection (--autocorrect-all).
 Style/BitwisePredicate:
   Exclude:
-    - 'lib/png_conform/bindata/chunk_structure.rb'
-    - 'lib/png_conform/services/chunk_processor.rb'
+    - 'lib/eikopixel/png/bindata/chunk_structure.rb'
+    - 'lib/eikopixel/png/services/chunk_processor.rb'
 
 # Offense count: 2
 # This cop supports unsafe autocorrection (--autocorrect-all).
 Style/ComparableBetween:
   Exclude:
-    - 'lib/png_conform/validators/ancillary/trns_validator.rb'
-    - 'lib/png_conform/validators/base_validator.rb'
+    - 'lib/eikopixel/png/validators/ancillary/trns_validator.rb'
+    - 'lib/eikopixel/png/validators/base_validator.rb'
 
 # Offense count: 1
 Style/FileOpen:
   Exclude:
-    - 'lib/png_conform/container.rb'
+    - 'lib/eikopixel/png/container.rb'
 
 # Offense count: 36
 # This cop supports safe autocorrection (--autocorrect).
@@ -226,7 +226,7 @@ Style/FormatStringToken:
 # This cop supports unsafe autocorrection (--autocorrect-all).
 Style/MapToSet:
   Exclude:
-    - 'lib/png_conform/analyzers/comparison_analyzer.rb'
+    - 'lib/eikopixel/png/analyzers/comparison_analyzer.rb'
 
 # Offense count: 1
 # This cop supports unsafe autocorrection (--autocorrect-all).
@@ -239,7 +239,7 @@ Style/RedundantFormat:
 # Configuration parameters: AllowedMethods, AllowedPatterns.
 Style/ReturnNilInPredicateMethodDefinition:
   Exclude:
-    - 'lib/png_conform/analyzers/comparison_analyzer.rb'
+    - 'lib/eikopixel/png/analyzers/comparison_analyzer.rb'
     - 'spec/pngsuite/helpers/pngcheck_parser.rb'
 
 # Offense count: 2
@@ -248,11 +248,11 @@ Style/ReturnNilInPredicateMethodDefinition:
 # SupportedStyles: single_quotes, double_quotes
 Style/StringLiterals:
   Exclude:
-    - 'png_conform.gemspec'
+    - 'eikopixel-png.gemspec'
 
 # Offense count: 2
 # This cop supports safe autocorrection (--autocorrect).
 Style/SuperArguments:
   Exclude:
-    - 'lib/png_conform/models/chunk_info.rb'
-    - 'lib/png_conform/models/validation_result.rb'
+    - 'lib/eikopixel/png/models/chunk_info.rb'
+    - 'lib/eikopixel/png/models/validation_result.rb'

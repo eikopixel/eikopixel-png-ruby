@@ -19,7 +19,7 @@ RSpec.describe "IDAT output limits with binary IHDR dimensions" do
         file.binmode
         file.write(png)
         file.flush
-        analysis = PngConform::Services::ValidationService.validate_file(file.path)
+        analysis = Eikopixel::Png::Services::ValidationService.validate_file(file.path)
 
         expect(analysis.errors).to include(have_attributes(
                                              requirement_id: "png.zlib.output-limit",

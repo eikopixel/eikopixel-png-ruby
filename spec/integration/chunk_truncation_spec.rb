@@ -5,7 +5,7 @@ require "stringio"
 require "zlib"
 
 RSpec.describe "Chunk truncation" do
-  let(:signature) { PngConform::Readers::StreamingReader::PNG_SIGNATURE }
+  let(:signature) { Eikopixel::Png::Readers::StreamingReader::PNG_SIGNATURE }
   let(:prefix) do
     signature + chunk("IHDR", [1, 1, 8, 0, 0, 0, 0].pack("NNCCCCC")) +
       chunk("IDAT", Zlib.deflate("\x00\x00"))
@@ -26,7 +26,7 @@ RSpec.describe "Chunk truncation" do
          end
     reader = reader_class.new(io)
     reader.read_signature if reader.respond_to?(:read_signature)
-    analysis = PngConform::Services::ValidationOrchestrator.new(reader).validate
+    analysis = Eikopixel::Png::Services::ValidationOrchestrator.new(reader).validate
     [analysis, reader]
   ensure
     io&.close
@@ -40,22 +40,22 @@ RSpec.describe "Chunk truncation" do
     leading_bytes = "prefix"
     io = StringIO.new(leading_bytes + prefix + chunk("IEND"))
     io.seek(leading_bytes.bytesize)
-    reader = PngConform::Readers::StreamingReader.new(io)
+    reader = Eikopixel::Png::Readers::StreamingReader.new(io)
     reader.read_signature
 
     expect(reader.read_chunk.abs_offset).to eq(leading_bytes.bytesize + signature.bytesize)
   end
 
   sources = %i[stringio pipe]
-  [PngConform::Readers::StreamingReader,
-   PngConform::Readers::FullLoadReader].each do |reader_class|
+  [Eikopixel::Png::Readers::StreamingReader,
+   Eikopixel::Png::Readers::FullLoadReader].each do |reader_class|
     it "bounds the header on a read-only IO with #{reader_class}" do
       io = double("non-seekable IO")
       allow(io).to receive(:read).with(8)
         .and_return(signature, "#{[2**31].pack('N')}IDAT")
       reader = reader_class.new(io)
       reader.read_signature if reader.respond_to?(:read_signature)
-      analysis = PngConform::Services::ValidationOrchestrator.new(reader).validate
+      analysis = Eikopixel::Png::Services::ValidationOrchestrator.new(reader).validate
 
       expect(findings(analysis).map(&:requirement_id))
         .to eq(["all.chunk.length-exceeds-limit"])

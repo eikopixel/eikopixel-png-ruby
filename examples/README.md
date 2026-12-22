@@ -1,13 +1,13 @@
-# PngConform Examples
+# Eikopixel::Png Examples
 
-This directory contains example scripts demonstrating how to use PngConform in various scenarios.
+This directory contains example scripts demonstrating how to use Eikopixel::Png in various scenarios.
 
 ## Quick Start
 
-All examples are executable Ruby scripts. Make sure you have PngConform installed:
+All examples are executable Ruby scripts. Make sure you have Eikopixel::Png installed:
 
 ```bash
-gem install png_conform
+gem install eikopixel-png
 # or
 bundle install
 ```
@@ -16,7 +16,7 @@ bundle install
 
 ### Basic Usage ([`basic_usage.rb`](basic_usage.rb))
 
-Demonstrates fundamental PngConform operations:
+Demonstrates fundamental Eikopixel::Png operations:
 
 - Basic file validation
 - Profile-based validation
@@ -67,9 +67,9 @@ ruby examples/advanced_usage.rb file1.png file2.png file3.png
 ### Validate a Single File
 
 ```ruby
-require "png_conform"
+require "eikopixel-png"
 
-service = PngConform::Services::ValidationService.new
+service = Eikopixel::Png::Services::ValidationService.new
 result = service.validate_file("image.png")
 
 puts result.valid? ? "Valid PNG" : "Invalid PNG"
@@ -87,7 +87,7 @@ end
 ### Profile Validation
 
 ```ruby
-profile_manager = PngConform::Services::ProfileManager.new
+profile_manager = Eikopixel::Png::Services::ProfileManager.new
 profile = profile_manager.load_profile("web")
 
 result = service.validate_file("image.png", profile: profile)
@@ -112,9 +112,9 @@ end
 ```ruby
 begin
   result = service.validate_file("image.png")
-rescue PngConform::ParseError => e
+rescue Eikopixel::Png::ParseError => e
   puts "File is corrupted: #{e.message}"
-rescue PngConform::Error => e
+rescue Eikopixel::Png::Error => e
   puts "Validation error: #{e.message}"
 end
 ```
@@ -145,7 +145,7 @@ def validate_upload
   File.write(temp_path, uploaded_file.read)
 
   # Validate
-  service = PngConform::Services::ValidationService.new
+  service = Eikopixel::Png::Services::ValidationService.new
   result = service.validate_file(temp_path)
 
   # Clean up
@@ -165,7 +165,7 @@ end
 # In a Sidekiq/ActiveJob worker
 class PngValidationJob < ApplicationJob
   def perform(file_path)
-    service = PngConform::Services::ValidationService.new
+    service = Eikopixel::Png::Services::ValidationService.new
     result = service.validate_file(file_path, streaming: true)
 
     if result.valid?
@@ -185,10 +185,10 @@ end
 #!/usr/bin/env ruby
 # Custom validation script
 
-require "png_conform"
+require "eikopixel-png"
 
 ARGV.each do |file|
-  service = PngConform::Services::ValidationService.new
+  service = Eikopixel::Png::Services::ValidationService.new
   result = service.validate_file(file)
 
   status = result.valid? ? "PASS" : "FAIL"
@@ -278,5 +278,5 @@ end
 
 ## Questions?
 
-- Open an issue: https://github.com/claricle/png_conform/issues
-- Read the documentation: https://github.com/claricle/png_conform
+- Open an issue: https://github.com/eikopixel/eikopixel-png-ruby/issues
+- Read the documentation: https://github.com/eikopixel/eikopixel-png-ruby

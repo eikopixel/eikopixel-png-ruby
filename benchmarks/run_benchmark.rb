@@ -54,7 +54,7 @@ OptionParser.new do |opts|
   end
 
   opts.on("-t", "--tool TOOL",
-          "Enable specific tool (png_conform, pngcheck)") do |tool|
+          "Enable specific tool (eikopixel-png, pngcheck)") do |tool|
     options[:tools] << tool.to_sym
   end
 
@@ -133,7 +133,7 @@ if options[:tools].any?
   config[:tools] ||= {}
 
   # Disable all tools by default if specific tools are requested
-  config[:tools][:png_conform] = { enabled: false, options: {} }
+  config[:tools][:eikopixel_png] = { enabled: false, options: {} }
   config[:tools][:pngcheck] = { enabled: false, options: {} }
 
   # Enable requested tools

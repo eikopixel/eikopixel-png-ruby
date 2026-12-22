@@ -2,7 +2,7 @@
 
 source "https://rubygems.org"
 
-# Specify your gem's dependencies in png_conform.gemspec
+# Specify your gem's dependencies in eikopixel-png.gemspec
 
 # Pin LensCore to the coverage tally API until v1 is released.
 gem "lens_core", github: "claricle/lens_core", ref: "e2cfdc9cf8f110945e15fc7c896cd8a7810843fb"

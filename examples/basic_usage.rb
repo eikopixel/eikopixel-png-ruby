@@ -2,13 +2,13 @@
 # frozen_string_literal: true
 
 #
-# Basic Usage Examples for PngConform
+# Basic Usage Examples for Eikopixel::Png
 #
-# This file demonstrates the most common ways to use PngConform
+# This file demonstrates the most common ways to use Eikopixel::Png
 # for validating PNG files programmatically.
 #
 
-require "png_conform"
+require "eikopixel-png"
 
 # Example 1: Basic validation
 def basic_validation(file_path)
@@ -16,7 +16,7 @@ def basic_validation(file_path)
   puts "Example 1: Basic Validation"
   puts "=" * 60
 
-  result = PngConform::Services::ValidationService.validate_file(file_path)
+  result = Eikopixel::Png::Services::ValidationService.validate_file(file_path)
 
   if result.valid?
     puts "✓ File is valid!"
@@ -39,18 +39,18 @@ def profile_validation(file_path, profile_name)
   puts "Example 2: Profile-Based Validation (#{profile_name})"
   puts "=" * 60
 
-  profile = PngConform::Services::ProfileManager.get_profile(profile_name)
+  profile = Eikopixel::Png::Services::ProfileManager.get_profile(profile_name)
 
   if profile
     puts "Profile: #{profile[:name]} - #{profile[:description]}"
     puts "Required chunks: #{profile[:required_chunks].join(', ')}"
     puts
 
-    result = PngConform::Services::ValidationService.validate_file(file_path)
+    result = Eikopixel::Png::Services::ValidationService.validate_file(file_path)
     chunk_types = result.chunks.map(&:type)
 
     # Validate against profile
-    profile_result = PngConform::Services::ProfileManager.validate_file_against_profile(
+    profile_result = Eikopixel::Png::Services::ProfileManager.validate_file_against_profile(
       chunk_types, profile_name
     )
 
@@ -74,7 +74,7 @@ def inspect_chunks(file_path)
   puts "Example 3: Detailed Chunk Inspection"
   puts "=" * 60
 
-  result = PngConform::Services::ValidationService.validate_file(file_path)
+  result = Eikopixel::Png::Services::ValidationService.validate_file(file_path)
 
   puts "File: #{file_path}"
   puts "Chunks found: #{result.chunks.count}"
@@ -131,7 +131,7 @@ def batch_validation(directory)
   }
 
   Dir.glob(File.join(directory, "*.png")).each do |file|
-    result = PngConform::Services::ValidationService.validate_file(file)
+    result = Eikopixel::Png::Services::ValidationService.validate_file(file)
     if result.valid?
       results[:valid] << file
     else
@@ -162,7 +162,7 @@ def export_results(file_path, format = :yaml)
   puts "Example 5: Export Results (#{format.upcase})"
   puts "=" * 60
 
-  result = PngConform::Services::ValidationService.validate_file(file_path)
+  result = Eikopixel::Png::Services::ValidationService.validate_file(file_path)
 
   case format
   when :yaml

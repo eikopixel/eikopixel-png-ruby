@@ -1,6 +1,6 @@
-# Contributing to PngConform
+# Contributing to Eikopixel::Png
 
-Thank you for your interest in contributing to PngConform! This document provides guidelines and instructions for contributing to the project.
+Thank you for your interest in contributing to Eikopixel::Png! This document provides guidelines and instructions for contributing to the project.
 
 ## Table of Contents
 
@@ -39,8 +39,8 @@ This project adheres to the [Contributor Covenant Code of Conduct](CODE_OF_CONDU
 
 ```bash
 # Clone your fork
-git clone https://github.com/YOUR_USERNAME/png_conform.git
-cd png_conform
+git clone https://github.com/YOUR_USERNAME/eikopixel-png.git
+cd eikopixel-png
 
 # Install dependencies
 bundle install
@@ -56,7 +56,7 @@ bundle exec rubocop
 
 ### Architecture Principles
 
-PngConform follows strict architectural principles:
+Eikopixel::Png follows strict architectural principles:
 
 1. **Object-Oriented Design**: Use proper encapsulation, inheritance, and polymorphism
 2. **MECE (Mutually Exclusive, Collectively Exhaustive)**: Each component should have exactly one responsibility
@@ -66,7 +66,7 @@ PngConform follows strict architectural principles:
 ### Directory Structure
 
 ```
-lib/png_conform/
+lib/eikopixel/png/
 ├── bindata/           # Binary parsing structures (BinData)
 ├── models/            # Domain models (Lutaml::Model)
 ├── validators/        # Validation logic
@@ -85,8 +85,8 @@ lib/png_conform/
 
 1. Create the validator class in the appropriate directory:
    ```ruby
-   # lib/png_conform/validators/ancillary/example_validator.rb
-   module PngConform
+   # lib/eikopixel/png/validators/ancillary/example_validator.rb
+   module Eikopixel::Png
      module Validators
        module Ancillary
          class ExampleValidator < BaseValidator
@@ -102,21 +102,21 @@ lib/png_conform/
    end
    ```
 
-2. Register the validator in `lib/png_conform/validators/chunk_registry.rb`:
+2. Register the validator in `lib/eikopixel/png/validators/chunk_registry.rb`:
    ```ruby
    register("eXmP", Ancillary::ExampleValidator)
    ```
 
-3. Add the require statement in `lib/png_conform.rb`:
+3. Add the require statement in `lib/eikopixel/png.rb`:
    ```ruby
-   require_relative "png_conform/validators/ancillary/example_validator"
+   require_relative "png/validators/ancillary/example_validator"
    ```
 
-4. Write comprehensive tests in `spec/png_conform/validators/ancillary/example_validator_spec.rb`
+4. Write comprehensive tests in `spec/eikopixel/png/validators/ancillary/example_validator_spec.rb`
 
 ### Adding a New Validation Profile
 
-1. Add profile definition in `lib/png_conform/services/profile_manager.rb`:
+1. Add profile definition in `lib/eikopixel/png/services/profile_manager.rb`:
    ```ruby
    def example_profile
      Profile.new(
@@ -221,10 +221,10 @@ Follow these principles:
 Example test structure:
 
 ```ruby
-RSpec.describe PngConform::Validators::Ancillary::ExampleValidator do
+RSpec.describe Eikopixel::Png::Validators::Ancillary::ExampleValidator do
   describe "#validate" do
     let(:chunk) { create_chunk("eXmP", data) }
-    let(:context) { PngConform::Validators::ValidationContext.new }
+    let(:context) { Eikopixel::Png::Validators::ValidationContext.new }
     subject(:validator) { described_class.new(chunk, context) }
 
     context "with valid data" do
@@ -348,7 +348,7 @@ Describe tests added or methodology used
 When reporting bugs, please include:
 
 1. **Ruby Version**: Output of `ruby -v`
-2. **Gem Version**: Output of `png_conform version`
+2. **Gem Version**: Output of `eikopixel-png version`
 3. **Operating System**: OS and version
 4. **Steps to Reproduce**: Minimal example to reproduce the issue
 5. **Expected Behavior**: What you expected to happen
@@ -381,7 +381,7 @@ If you have questions about contributing, please:
 2. Search existing issues and pull requests
 3. Open a new issue with the "question" label
 
-Thank you for contributing to PngConform!
+Thank you for contributing to Eikopixel::Png!
 
 ## Ribose Contributor License Agreement
 

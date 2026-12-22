@@ -1,12 +1,12 @@
-= PngConform: A Comprehensive PNG Validator in Ruby
+= Eikopixel::Png: A Comprehensive PNG Validator in Ruby
 
-image:https://img.shields.io/gem/v/png_conform.svg[Gem Version, link="https://rubygems.org/gems/png_conform"]
-image:https://img.shields.io/github/license/claricle/png_conform.svg[License, link="https://github.com/claricle/png_conform/blob/main/LICENSE"]
-image:https://github.com/claricle/png_conform/actions/workflows/rake.yml/badge.svg[Build Status, link="https://github.com/claricle/png_conform/actions/workflows/rake.yml"]
+image:https://img.shields.io/gem/v/eikopixel-png.svg[Gem Version, link="https://rubygems.org/gems/eikopixel-png"]
+image:https://img.shields.io/github/license/eikopixel/eikopixel-png-ruby.svg[License, link="https://github.com/eikopixel/eikopixel-png-ruby/blob/main/LICENSE"]
+image:https://github.com/eikopixel/eikopixel-png-ruby/actions/workflows/rake.yml/badge.svg[Build Status, link="https://github.com/eikopixel/eikopixel-png-ruby/actions/workflows/rake.yml"]
 
 == Purpose
 
-PngConform is a pure Ruby PNG file validator with comprehensive chunk validation
+Eikopixel::Png is a pure Ruby PNG file validator with comprehensive chunk validation
 and profile support. It validates file structure, chunk validity, CRC checksums,
 chunk ordering, and profile conformance for PNG files.
 
@@ -35,13 +35,13 @@ extensibility and maintainability.
 ** *iOS/Android Support*: Asset catalog and density bucket suggestions
 * *Multiple Output Modes*: Summary, verbose, very verbose, quiet, with optional palette/text/color output
 * *Clean Architecture*: Layered OO design following MECE principles
-* *Raster Input Model*: `PngConform::Model` reads a PNG file into a typed document of chunks and writes the same bytes back, with typed views for 21 chunk types and an inspection API for geometry, palette, transparency, resolution, textual metadata and embedded profile
+* *Raster Input Model*: `Eikopixel::Png::Model` reads a PNG file into a typed document of chunks and writes the same bytes back, with typed views for 21 chunk types and an inspection API for geometry, palette, transparency, resolution, textual metadata and embedded profile
 * *CLI Interface*: Thor-based command-line tool with pngcheck-compatible options plus modern analysis features
 * *Comprehensive Testing*: Extensive RSpec test suite — `bundle exec rake spec` runs it against the committed corpus, including pngsuite, MNG and JNG fixtures
 
 == Architecture
 
-PngConform uses a layered architecture with strict separation of concerns:
+Eikopixel::Png uses a layered architecture with strict separation of concerns:
 
 .Layered Architecture
 [source]
@@ -75,7 +75,7 @@ PngConform uses a layered architecture with strict separation of concerns:
 .Module Structure
 [source]
 ----
-PngConform
+Eikopixel::Png
 ├── BinData (Binary parsing structures)
 │   ├── ChunkStructure
 │   ├── PngFile
@@ -166,7 +166,7 @@ Add this line to your application's Gemfile:
 
 [source,ruby]
 ----
-gem "png_conform"
+gem "eikopixel-png"
 ----
 
 And then execute:
@@ -180,7 +180,7 @@ Or install it yourself as:
 
 [source,shell]
 ----
-gem install png_conform
+gem install eikopixel-png
 ----
 
 [[cli-usage]]
@@ -188,13 +188,13 @@ gem install png_conform
 
 === General
 
-PngConform provides a command-line interface with pngcheck-compatible options.
+Eikopixel::Png provides a command-line interface with pngcheck-compatible options.
 
 === Basic usage
 
 [source,shell]
 ----
-png_conform check FILE [FILE...]
+eikopixel-png check FILE [FILE...]
 ----
 
 .Basic validation (successful)
@@ -202,7 +202,7 @@ png_conform check FILE [FILE...]
 ====
 [source,shell]
 ----
-$ png_conform check image.png
+$ eikopixel-png check image.png
 ✅ OK: image.png, (PNG, 1131 bytes, 8 chunks, 🗜️ -97.0%)
 ----
 ====
@@ -212,7 +212,7 @@ $ png_conform check image.png
 ====
 [source,shell]
 ----
-$ png_conform check corrupted.png
+$ eikopixel-png check corrupted.png
 ❌ ERROR: corrupted.png
   ❌ ERROR: CRC error in IHDR chunk
   ℹ️ INFO: gAMA: 1.0 (linear)
@@ -232,7 +232,7 @@ $ png_conform check corrupted.png
 ====
 [source,shell]
 ----
-$ png_conform check -v image.png
+$ eikopixel-png check -v image.png
 📄 image.png (32768 bytes)
 
   ✓ 📦 IHDR at 0x0000c (13 bytes)
@@ -250,7 +250,7 @@ $ png_conform check -v image.png
 ====
 [source,shell]
 ----
-$ png_conform check -v corrupted.png
+$ eikopixel-png check -v corrupted.png
 📄 corrupted.png (1024 bytes)
 
   ✗ 📦 IHDR at 0x0000c (13 bytes)
@@ -272,7 +272,7 @@ VALIDATION ERRORS:
 ====
 [source,shell]
 ----
-$ png_conform check --format yaml image.png
+$ eikopixel-png check --format yaml image.png
 ---
 filename: "./spec/fixtures/pngsuite/background/bgwn6a08.png"
 file_type: PNG
@@ -318,7 +318,7 @@ recommendations:
 ====
 [source,shell]
 ----
-$ png_conform check --format json image.png
+$ eikopixel-png check --format json image.png
 {
   "filename": "image.png",
   "file_type": "PNG",
@@ -340,7 +340,7 @@ full schema, a worked example and the migration notes.
 ====
 [source,shell]
 ----
-$ png_conform check --format yaml corrupted.png
+$ eikopixel-png check --format yaml corrupted.png
 ---
 filename: corrupted.png
 file_type: PNG
@@ -366,7 +366,7 @@ errors:
 ====
 [source,shell]
 ----
-$ png_conform check --format json corrupted.png
+$ eikopixel-png check --format json corrupted.png
 {
   "filename": "corrupted.png",
   "file_type": "PNG",
@@ -400,7 +400,7 @@ $ png_conform check --format json corrupted.png
 ====
 [source,shell]
 ----
-$ png_conform check --no-color image.png
+$ eikopixel-png check --no-color image.png
 OK: image.png (800x600, 8-bit/color RGB, non-interlaced)
 ----
 ====
@@ -419,7 +419,7 @@ OK: image.png (800x600, 8-bit/color RGB, non-interlaced)
 ====
 [source,shell]
 ----
-$ png_conform check -p indexed.png
+$ eikopixel-png check -p indexed.png
 OK: indexed.png (32x32, 2-bit palette, non-interlaced)
   chunk IHDR at offset 0x0000c, length 13
   chunk PLTE at offset 0x00025, length 12
@@ -442,7 +442,7 @@ OK: indexed.png (32x32, 2-bit palette, non-interlaced)
 ====
 [source,shell]
 ----
-$ png_conform check --profile web image.png
+$ eikopixel-png check --profile web image.png
 WARN: image.png: missing required chunk gAMA (web profile)
 WARN: image.png: missing required chunk sRGB (web profile)
 OK: image.png (800x600, 8-bit/color RGB, non-interlaced)
@@ -461,7 +461,7 @@ OK: image.png (800x600, 8-bit/color RGB, non-interlaced)
 ====
 [source,shell]
 ----
-$ png_conform check icon.png
+$ eikopixel-png check icon.png
 ✅ OK: icon.png, (PNG, 202 bytes, 5 chunks, 🗜️ -97.3%)
 
 RESOLUTION ANALYSIS:
@@ -487,7 +487,7 @@ RESOLUTION ANALYSIS:
 ====
 [source,shell]
 ----
-$ png_conform check --optimize large-photo.png
+$ eikopixel-png check --optimize large-photo.png
 ✅ OK: large-photo.png, (PNG, 4.5 MB, 8 chunks, 🗜️ -42.1%)
 
 OPTIMIZATION SUGGESTIONS:
@@ -504,7 +504,7 @@ OPTIMIZATION SUGGESTIONS:
 ====
 [source,shell]
 ----
-$ png_conform check --mobile-ready app-icon@2x.png
+$ eikopixel-png check --mobile-ready app-icon@2x.png
 ✅ OK: app-icon@2x.png, (PNG, 2.3 KB, 5 chunks, 🗜️ -88.5%)
 
 MOBILE & RETINA READINESS:
@@ -535,7 +535,7 @@ Display available validation profiles:
 
 [source,shell]
 ----
-png_conform list
+eikopixel-png list
 ----
 
 .Profile listing output
@@ -543,7 +543,7 @@ png_conform list
 ====
 [source,shell]
 ----
-$ png_conform list
+$ eikopixel-png list
 Available validation profiles:
 
 minimal
@@ -583,16 +583,16 @@ default
 
 === General
 
-PngConform provides a comprehensive Ruby API for programmatic validation.
+Eikopixel::Png provides a comprehensive Ruby API for programmatic validation.
 
 === Basic validation
 
 [source,ruby]
 ----
-require "png_conform"
+require "eikopixel-png"
 
 # Validate a file
-result = PngConform::Services::ValidationService.validate_file("image.png")
+result = Eikopixel::Png::Services::ValidationService.validate_file("image.png")
 
 if result.valid?
   puts "File is valid"
@@ -616,24 +616,24 @@ or absent (no enforcement):
 
 [source,ruby]
 ----
-require "png_conform"
+require "eikopixel-png"
 
 path = "image.png"
-reader = PngConform::Readers::FullLoadReader.new(path)
+reader = Eikopixel::Png::Readers::FullLoadReader.new(path)
 
 # A named built-in/YAML profile
-service = PngConform::Services::ValidationService.new(reader, path, profile: "web")
+service = Eikopixel::Png::Services::ValidationService.new(reader, path, profile: "web")
 analysis = service.validate
 
 # An inline definition (string or symbol keys) — consumer-owned policy
-service = PngConform::Services::ValidationService.new(
+service = Eikopixel::Png::Services::ValidationService.new(
   reader, path,
   profile: { name: "metanorma", required_chunks: %w[IHDR IDAT IEND tIME],
              prohibited_chunks: %w[iCCP] },
 )
 analysis = service.validate
 
-# Unknown named profiles raise PngConform::UnknownProfileError
+# Unknown named profiles raise Eikopixel::Png::UnknownProfileError
 ----
 
 Missing required chunks and present prohibited chunks surface as
@@ -645,12 +645,12 @@ same named profiles.
 
 [source,ruby]
 ----
-require "png_conform"
+require "eikopixel-png"
 
-result = PngConform::Services::ValidationService.validate_file("image.png")
+result = Eikopixel::Png::Services::ValidationService.validate_file("image.png")
 
 # Create a verbose, colorized text reporter from the factory
-reporter = PngConform::Reporters::ReporterFactory.create(
+reporter = Eikopixel::Png::Reporters::ReporterFactory.create(
   verbose: true,
   colorize: true
 )
@@ -658,7 +658,7 @@ reporter = PngConform::Reporters::ReporterFactory.create(
 reporter.report(result)
 
 # Machine-readable formats are also available
-json_reporter = PngConform::Reporters::ReporterFactory.create(format: "json")
+json_reporter = Eikopixel::Png::Reporters::ReporterFactory.create(format: "json")
 json_reporter.report(result)
 ----
 
@@ -666,9 +666,9 @@ json_reporter.report(result)
 
 [source,ruby]
 ----
-require "png_conform"
+require "eikopixel-png"
 
-result = PngConform::Services::ValidationService.validate_file("image.png")
+result = Eikopixel::Png::Services::ValidationService.validate_file("image.png")
 
 # Iterate through chunks
 result.chunks.each do |chunk|
@@ -688,25 +688,25 @@ puts "Color type: #{result.image_info.color_type}"
 [[raster-input-model]]
 == Raster Input Model
 
-The validator answers the question "does this file conform?". The raster input model answers the question "what is in this file?", so that raster content can be parsed, inspected, placed and re-emitted instead of only validated. The model is available as `PngConform::Model` and is loaded on first use.
+The validator answers the question "does this file conform?". The raster input model answers the question "what is in this file?", so that raster content can be parsed, inspected, placed and re-emitted instead of only validated. The model is available as `Eikopixel::Png::Model` and is loaded on first use.
 
 === Reading and re-emitting a file
 
-`PngConform::Model.parse` reads a `String` of bytes or a readable `IO` and returns a `PngConform::Model::Document`, which carries the file's signature and its chunks in file order. `Document#to_bytes` returns the bytes that were parsed.
+`Eikopixel::Png::Model.parse` reads a `String` of bytes or a readable `IO` and returns a `Eikopixel::Png::Model::Document`, which carries the file's signature and its chunks in file order. `Document#to_bytes` returns the bytes that were parsed.
 
 [source,ruby]
 ----
-require "png_conform"
+require "eikopixel-png"
 
 bytes = File.binread("image.png")
-document = PngConform::Model.parse(bytes)
+document = Eikopixel::Png::Model.parse(bytes)
 
 document.to_bytes == bytes   # => true
 ----
 
 The round trip is byte-identical, which is the model's central invariant. Of the 180 PNG files in the committed fixture corpus, 172 parse and re-emit byte for byte. The other 8 raise a typed error instead of producing a `Document`: 6 carry a corrupted signature and 2 carry a chunk whose CRC does not match.
 
-The model reads chunks with the validator's `Readers::StreamingReader` and verifies every chunk CRC while reading, and `Readers::ChunkFraming.crc32` is the one CRC implementation that both the model and the validator call. The model is stricter than the validator in one respect. A file that the validator reports as non-conforming because of a bad CRC, a cut-off chunk or trailing bytes raises `PngConform::Model::Error` instead of producing a `Document`, because a `Document` cannot represent those bytes and `Document#to_bytes` must return what was parsed.
+The model reads chunks with the validator's `Readers::StreamingReader` and verifies every chunk CRC while reading, and `Readers::ChunkFraming.crc32` is the one CRC implementation that both the model and the validator call. The model is stricter than the validator in one respect. A file that the validator reports as non-conforming because of a bad CRC, a cut-off chunk or trailing bytes raises `Eikopixel::Png::Model::Error` instead of producing a `Document`, because a `Document` cannot represent those bytes and `Document#to_bytes` must return what was parsed.
 
 === Typed chunks
 
@@ -722,9 +722,9 @@ The layout of tRNS, bKGD and sBIT depends on the image's color type, so those th
 
 [source,ruby]
 ----
-require "png_conform"
+require "eikopixel-png"
 
-document = PngConform::Model.parse(File.binread("image.png"))
+document = Eikopixel::Png::Model.parse(File.binread("image.png"))
 
 # Geometry and color
 document.width                    # => 32
@@ -765,7 +765,7 @@ A `Document` is walked with `#each_chunk`, which returns an Enumerator over the 
 
 === Animated images
 
-A file that carries an acTL chunk is an animated image. `Document#animation` returns the animation control chunk as a typed view, and `Document#frames` returns one `PngConform::Model::Frame` per fcTL chunk in sequence order. Each frame carries its control fields and the image data that belongs to it. When a frame's fcTL chunk precedes the first IDAT chunk, that frame is the default image and its data is the IDAT stream.
+A file that carries an acTL chunk is an animated image. `Document#animation` returns the animation control chunk as a typed view, and `Document#frames` returns one `Eikopixel::Png::Model::Frame` per fcTL chunk in sequence order. Each frame carries its control fields and the image data that belongs to it. When a frame's fcTL chunk precedes the first IDAT chunk, that frame is the default image and its data is the IDAT stream.
 
 === Field validity
 
@@ -773,13 +773,13 @@ A typed view reports the field values the format does not define without refusin
 
 === What the model does not do
 
-The model covers the PNG container only. An MNG or JNG file raises `PngConform::Model::UnsupportedContainerError`, because the multiple-image structure of those containers differs from a single PNG image.
+The model covers the PNG container only. An MNG or JNG file raises `Eikopixel::Png::Model::UnsupportedContainerError`, because the multiple-image structure of those containers differs from a single PNG image.
 
 The model does not reassemble interlaced images and does not unfilter scanlines. `Document#decompressed_image_data` returns the raw scanline buffer, which for an interlaced image is the seven Adam7 passes in pass order, each scanline still carrying its filter byte. The buffer is bounded by the byte length that IHDR implies, so a corrupted stream cannot retain more than the image can hold.
 
 === Errors
 
-Every error the model raises is a `PngConform::Model::Error`, which is also a `PngConform::ParseError`, and each carries a machine-readable `#code`.
+Every error the model raises is a `Eikopixel::Png::Model::Error`, which is also a `Eikopixel::Png::ParseError`, and each carries a machine-readable `#code`.
 
 [cols="2,3,5"]
 |===
@@ -823,7 +823,7 @@ Every error the model raises is a `PngConform::Model::Error`, which is also a `P
 
 === General
 
-PngConform validates all standard PNG chunk types with dedicated validators.
+Eikopixel::Png validates all standard PNG chunk types with dedicated validators.
 
 === Critical chunks
 
@@ -982,12 +982,12 @@ To install this gem onto your local machine, run `bundle exec rake install`.
 == Contributing
 
 Bug reports and pull requests are welcome on GitHub at
-https://github.com/claricle/png_conform.
+https://github.com/eikopixel/eikopixel-png-ruby.
 
 
 == Credits
 
-PngConform is inspired by https://github.com/pnggroup/pngcheck/[pngcheck],
+Eikopixel::Png is inspired by https://github.com/pnggroup/pngcheck/[pngcheck],
 originally developed by Greg Roelofs and contributors, and now maintained by the
 PNG Development Group.
 

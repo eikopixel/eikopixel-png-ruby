@@ -2,16 +2,16 @@
 # frozen_string_literal: true
 
 #
-# Advanced Usage Examples for PngConform
+# Advanced Usage Examples for Eikopixel::Png
 #
 # This file demonstrates advanced features and integration patterns
-# for using PngConform in production applications.
+# for using Eikopixel::Png in production applications.
 #
 
-require "png_conform"
+require "eikopixel-png"
 
 # Example 1: Custom Reporter
-class CustomReporter < PngConform::Reporters::BaseReporter
+class CustomReporter < Eikopixel::Png::Reporters::BaseReporter
   def report(result)
     {
       status: result.valid? ? "pass" : "fail",
@@ -31,7 +31,7 @@ def custom_reporter_example(file_path)
   puts "Example 1: Custom Reporter"
   puts "=" * 60
 
-  result = PngConform::Services::ValidationService.validate_file(file_path)
+  result = Eikopixel::Png::Services::ValidationService.validate_file(file_path)
 
   reporter = CustomReporter.new
   custom_output = reporter.report(result)
@@ -47,7 +47,7 @@ def validator_integration_example(file_path)
   puts "Example 2: Working with Validators"
   puts "=" * 60
 
-  result = PngConform::Services::ValidationService.validate_file(file_path)
+  result = Eikopixel::Png::Services::ValidationService.validate_file(file_path)
 
   # Group errors by chunk type
   errors_by_chunk = result.errors.group_by(&:chunk_type)
@@ -70,12 +70,12 @@ def compare_reading_modes(file_path)
   # Both modes use the same API now - internally handles differently
   # Measure full load
   start_time = Time.now
-  full_load_result = PngConform::Services::ValidationService.validate_file(file_path)
+  full_load_result = Eikopixel::Png::Services::ValidationService.validate_file(file_path)
   full_load_time = Time.now - start_time
 
   # Measure streaming (same API, different internal handling)
   start_time = Time.now
-  streaming_result = PngConform::Services::ValidationService.validate_file(file_path)
+  streaming_result = Eikopixel::Png::Services::ValidationService.validate_file(file_path)
   streaming_time = Time.now - start_time
 
   puts "File: #{file_path} (#{File.size(file_path)} bytes)"
@@ -97,12 +97,12 @@ def profile_comparison(file_path)
 
   profiles = %w[minimal web print archive strict default]
 
-  result = PngConform::Services::ValidationService.validate_file(file_path)
+  result = Eikopixel::Png::Services::ValidationService.validate_file(file_path)
   chunk_types = result.chunks.map(&:type)
 
   results = profiles.map do |profile_name|
-    PngConform::Services::ProfileManager.get_profile(profile_name)
-    profile_result = PngConform::Services::ProfileManager.validate_file_against_profile(
+    Eikopixel::Png::Services::ProfileManager.get_profile(profile_name)
+    profile_result = Eikopixel::Png::Services::ProfileManager.validate_file_against_profile(
       chunk_types, profile_name
     )
     {
@@ -138,16 +138,16 @@ def error_handling_example(file_path)
   begin
     # Validate file existence and size first
     unless File.exist?(file_path)
-      raise PngConform::Error, "File not found: #{file_path}"
+      raise Eikopixel::Png::Error, "File not found: #{file_path}"
     end
 
     max_size = 100 * 1024 * 1024 # 100 MB
     if File.size(file_path) > max_size
-      raise PngConform::Error, "File too large (>100MB)"
+      raise Eikopixel::Png::Error, "File too large (>100MB)"
     end
 
     # Perform validation
-    result = PngConform::Services::ValidationService.validate_file(file_path)
+    result = Eikopixel::Png::Services::ValidationService.validate_file(file_path)
 
     if result.valid?
       puts "✓ Validation successful"
@@ -157,13 +157,13 @@ def error_handling_example(file_path)
         puts "  #{error.severity}: #{error.message}"
       end
     end
-  rescue PngConform::ParseError => e
+  rescue Eikopixel::Png::ParseError => e
     puts "✗ Parse error: #{e.message}"
     puts "  File may be corrupted or not a valid PNG"
-  rescue PngConform::ValidationError => e
+  rescue Eikopixel::Png::ValidationError => e
     puts "✗ Validation error: #{e.message}"
-  rescue PngConform::Error => e
-    puts "✗ PngConform error: #{e.message}"
+  rescue Eikopixel::Png::Error => e
+    puts "✗ Eikopixel::Png error: #{e.message}"
   rescue StandardError => e
     puts "✗ Unexpected error: #{e.class} - #{e.message}"
     puts e.backtrace.first(5).join("\n  ")
@@ -177,7 +177,7 @@ def chunk_data_extraction(file_path)
   puts "Example 6: Extracting Chunk Data"
   puts "=" * 60
 
-  result = PngConform::Services::ValidationService.validate_file(file_path)
+  result = Eikopixel::Png::Services::ValidationService.validate_file(file_path)
 
   # Extract text chunks
   text_chunks = result.chunks.select { |c| %w[tEXt zTXt iTXt].include?(c.type) }
@@ -241,7 +241,7 @@ def performance_monitoring(files)
 
     start_time = Time.now
     begin
-      result = PngConform::Services::ValidationService.validate_file(file)
+      result = Eikopixel::Png::Services::ValidationService.validate_file(file)
       elapsed = Time.now - start_time
       stats[:total_time] += elapsed
 

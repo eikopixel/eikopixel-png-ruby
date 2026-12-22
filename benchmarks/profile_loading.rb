@@ -3,9 +3,9 @@
 
 require "ruby-prof"
 
-# Profile just the loading of png_conform
+# Profile just the loading of eikopixel-png
 result = RubyProf::Profile.profile do
-  require_relative "../lib/png_conform"
+  require_relative "../lib/eikopixel-png"
 end
 
 printer = RubyProf::FlatPrinter.new(result)
