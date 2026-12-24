@@ -17,8 +17,10 @@ module Eikopixel
         class UnknownIdError < Error; end
         class InvalidEntryError < Error; end
 
+        # The shipped catalog document. Frozen, so a worker Ractor can read
+        # the path (an unfrozen String constant is unshareable).
         DEFAULT_PATH = File.expand_path("../../../../config/diagnostics.yml",
-                                        __dir__)
+                                        __dir__).freeze
 
         FORMATS = %w[png apng mng jng all].freeze
         SEVERITIES = %w[error warning info].freeze
@@ -66,8 +68,11 @@ module Eikopixel
 
         class << self
           # @return [Catalog] the catalog shipped with the gem
+          #
+          # GLOBAL READ-ONLY: built once while the gem loads, deep-frozen and
+          # shareable, so every Ractor reads the same catalog.
           def default
-            @default ||= load
+            DEFAULT
           end
 
           # @param path [String] path to a catalog YAML file
@@ -238,6 +243,11 @@ module Eikopixel
                         sites: e["sites"] || 1).freeze
           end.freeze
         end
+
+        # GLOBAL READ-ONLY: the shipped catalog, parsed and validated once
+        # while this file loads, then deep-frozen and shared with every
+        # Ractor. Never written again: a later write is a bug.
+        DEFAULT = Ractor.make_shareable(load) # rubocop:disable Lint/UselessConstantScoping -- a constant is unaffected by `private`
       end
     end
   end

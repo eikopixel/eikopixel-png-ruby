@@ -96,7 +96,7 @@ module Eikopixel
         field :data, :rest
 
         # The byte-order mark that starts a TIFF header, in either byte order.
-        TIFF_MARKS = ["II*\x00".b, "MM\x00*".b].freeze
+        TIFF_MARKS = Ractor.make_shareable(["II*\x00".b, "MM\x00*".b])
 
         # Whether the payload starts with a TIFF header.
         #

@@ -1,10 +1,12 @@
 # frozen_string_literal: true
 
 require_relative "../readers/chunk_framing"
+require_relative "../readers/full_load_reader"
 require_relative "../readers/format_dispatch"
 require_relative "chunk_processor"
 require_relative "profile_manager"
 require_relative "result_builder"
+require_relative "analysis_builder"
 require_relative "analysis_manager"
 
 module Eikopixel
@@ -22,22 +24,45 @@ module Eikopixel
       # File → Signature → Chunks → Sequence → Analysis → Result
       #
       class ValidationOrchestrator
+        # chunks are the records the reader framed, in file order; the rest is
+        # the orchestrator's own input.
         attr_reader :reader, :filepath, :options, :context, :chunks, :detected_format
 
         # Convenience method to validate a file by path
+        #
+        # The report model needs lutaml-model, so this is main-Ractor-only;
+        # {analyze_file} answers the same conformance question in any Ractor.
         #
         # @param filepath [String] Path to PNG file
         # @param options [Hash] Optional CLI options
         # @return [FileAnalysis] Complete file analysis
         def self.validate_file(filepath, options = {})
-          require_relative "../readers/full_load_reader"
+          with_reader(filepath) { |reader| new(reader, filepath, options).validate }
+        end
+
+        # Convenience method to analyze a file by path
+        #
+        # @param filepath [String] Path to PNG file
+        # @param options [Hash] Optional CLI options
+        # @return [Eikopixel::Png::Analysis] the conformance answer
+        def self.analyze_file(filepath, options = {})
+          with_reader(filepath) { |reader| new(reader, filepath, options).analyze }
+        end
+
+        # Open a full-load reader for +filepath+ and close it afterwards
+        #
+        # @param filepath [String] Path to PNG file
+        # @yield [reader] the reader
+        # @return [Object] result of the block
+        def self.with_reader(filepath)
           reader = Readers::FullLoadReader.new(filepath)
           begin
-            new(reader, filepath, options).validate
+            yield reader
           ensure
             reader.close
           end
         end
+        private_class_method :with_reader
 
         # Initialize validation orchestrator
         #
@@ -56,42 +81,77 @@ module Eikopixel
         # Validate the PNG file
         #
         # This is the main entry point for validation. It orchestrates
-        # all validation stages in the correct order.
+        # all validation stages in the correct order, then builds the report
+        # model. Building that model needs lutaml-model, which cannot construct
+        # a model in a worker Ractor, so #analyze is the entry point for a
+        # worker Ractor.
         #
         # @return [FileAnalysis] Complete file analysis with all data
+        # @raise [Eikopixel::Png::Error] in a worker Ractor, where the report
+        #   model cannot be built
         def validate
-          validate_signature
-          tally = LensCore::Coverage::Tally.new(unit: "chunk")
-          process_chunks(tally)
-          validate_sequence
-          validate_profile
+          unless Ractor.main?
+            raise Eikopixel::Png::Error,
+                  "#{self.class}#validate builds Eikopixel::Png::Models::" \
+                  "FileAnalysis, a lutaml model, and lutaml-model cannot " \
+                  "construct a model in a worker Ractor. Use #analyze, which " \
+                  "answers the same conformance question in any Ractor."
+          end
+
+          coverage, = run_stages
           build_result.tap do |analysis|
-            analysis.validation_result.coverage = tally.to_coverage
+            analysis.validation_result.coverage = coverage
           end
         end
 
-        # Get all errors from the validation context
+        # Analyze the PNG file: the conformance question, answered
         #
-        # @return [Array<Hash>] Array of error hashes
+        # The same stages as #validate, answering with the frozen, shareable
+        # Eikopixel::Png::Analysis instead of the report model. Every piece of
+        # state on this path is the reader's own, the validation context's own
+        # or GLOBAL READ-ONLY, so this runs inside a worker Ractor.
+        #
+        # @return [Eikopixel::Png::Analysis]
+        def analyze
+          coverage, chunks = run_stages
+          AnalysisBuilder.new(@reader, @filepath, @context, chunks, coverage).build
+        end
+
+        # All findings of error severity
+        #
+        # @return [Array<Diagnostics::Finding>]
         def errors
           @context.all_errors
         end
 
-        # Get all warnings from the validation context
+        # All findings of warning severity
         #
-        # @return [Array<Hash>] Array of warning hashes
+        # @return [Array<Diagnostics::Finding>]
         def warnings
           @context.all_warnings
         end
 
-        # Get all info messages from the validation context
+        # All findings of info severity
         #
-        # @return [Array<Hash>] Array of info hashes
+        # @return [Array<Diagnostics::Finding>]
         def info_messages
           @context.all_info
         end
 
         private
+
+        # Run every validation stage in order
+        #
+        # @return [Array(LensCore::Coverage, Array<Readers::ChunkRecord>)] what
+        #   the validators checked, and the chunks they read
+        def run_stages
+          validate_signature
+          tally = LensCore::Coverage::Tally.new(unit: "chunk")
+          process_chunks(tally)
+          validate_sequence
+          validate_profile
+          [tally.to_coverage, @chunks]
+        end
 
         # Detect the file format from its signature
         #

@@ -28,20 +28,29 @@ module Eikopixel
         end
 
         module ClassMethods
+          # The layout of a view that declares no field.
+          EMPTY_LAYOUT = [].freeze
+
           # Declare one field of the chunk's data section, in byte order.
+          #
+          # The declared layout is GLOBAL READ-ONLY content: every view declares
+          # its fields once, while the gem loads, and the table is frozen and
+          # shareable from then on, so any Ractor can decode a chunk.
           #
           # @param name [Symbol] field name, which is also the accessor name
           # @param type [Symbol] one of the field types this module documents
           # @return [Array<Array(Symbol, Symbol)>] the layout so far
           def field(name, type)
-            layout << [name, type].freeze
+            @layout = Ractor.make_shareable(layout + [[name, type].freeze])
           end
 
           # Declared layout, in byte order.
           #
           # @return [Array<Array(Symbol, Symbol)>]
           def layout
-            @layout ||= []
+            return EMPTY_LAYOUT unless instance_variable_defined?(:@layout)
+
+            @layout
           end
 
           # Layout to use for a chunk in an image of a given color type.

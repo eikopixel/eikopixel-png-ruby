@@ -35,13 +35,15 @@ module Eikopixel
           }.freeze
 
           # Valid bit depths for each color type
-          VALID_BIT_DEPTHS = {
-            0 => [1, 2, 4, 8, 16],       # Grayscale
-            2 => [8, 16],                # Truecolor
-            3 => [1, 2, 4, 8],           # Indexed-color
-            4 => [8, 16],                # Grayscale with alpha
-            6 => [8, 16], # Truecolor with alpha
-          }.freeze
+          VALID_BIT_DEPTHS = Ractor.make_shareable(
+            {
+              0 => [1, 2, 4, 8, 16], # Grayscale
+              2 => [8, 16],                # Truecolor
+              3 => [1, 2, 4, 8],           # Indexed-color
+              4 => [8, 16],                # Grayscale with alpha
+              6 => [8, 16], # Truecolor with alpha
+            },
+          )
 
           # Validate IHDR chunk
           #

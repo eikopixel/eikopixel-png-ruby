@@ -13,11 +13,23 @@ module Eikopixel
       class ValidationService
         # Convenience method to validate a file by path
         #
+        # The report model needs lutaml-model, so this is main-Ractor-only;
+        # {analyze_file} answers the same conformance question in any Ractor.
+        #
         # @param filepath [String] Path to PNG file
         # @param options [Hash] Optional CLI options
         # @return [FileAnalysis] Validation results
         def self.validate_file(filepath, options = {})
           ValidationOrchestrator.validate_file(filepath, options)
+        end
+
+        # Convenience method to analyze a file by path
+        #
+        # @param filepath [String] Path to PNG file
+        # @param options [Hash] Optional CLI options
+        # @return [Eikopixel::Png::Analysis] the conformance answer
+        def self.analyze_file(filepath, options = {})
+          ValidationOrchestrator.analyze_file(filepath, options)
         end
 
         attr_reader :reader, :context, :results, :chunks
@@ -38,11 +50,25 @@ module Eikopixel
 
         # Validate the PNG file
         #
+        # Builds the report model, which needs lutaml-model: main Ractor only.
+        #
         # @return [FileAnalysis] Complete file analysis with all data
         def validate
           file_analysis = @orchestrator.validate
           @chunks = @orchestrator.chunks
           file_analysis
+        end
+
+        # Analyze the PNG file: the conformance question, answered
+        #
+        # Ractor-safe, unlike #validate: the answer is frozen and shareable,
+        # and nothing on this path needs lutaml-model.
+        #
+        # @return [Eikopixel::Png::Analysis] the conformance answer
+        def analyze
+          analysis = @orchestrator.analyze
+          @chunks = @orchestrator.chunks
+          analysis
         end
 
         # Validate PNG signature
@@ -136,7 +162,7 @@ module Eikopixel
 
         # Calculate CRC32 for a chunk
         #
-        # @param chunk [Object] BinData chunk
+        # @param chunk [Readers::ChunkRecord] chunk
         # @return [Integer] CRC32 value
         def calculate_crc(chunk)
           require "zlib"

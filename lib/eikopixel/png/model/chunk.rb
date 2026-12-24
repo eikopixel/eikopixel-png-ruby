@@ -20,7 +20,7 @@ module Eikopixel
       class Chunk
         # Build a Chunk from a chunk the reader produced.
         #
-        # @param read [BinData::ChunkStructure] a chunk read by the validator's reader
+        # @param read [Readers::ChunkRecord] a chunk read by the validator's reader
         # @return [Eikopixel::Png::Model::Chunk]
         def self.from_reader_chunk(read)
           new(type: read.type.to_s.b, data: read.data.to_s.b, crc: read.crc,
