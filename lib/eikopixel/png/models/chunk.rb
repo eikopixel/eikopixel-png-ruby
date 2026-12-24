@@ -15,13 +15,18 @@ module Eikopixel
         attribute :crc_expected, :string
         attribute :crc_actual, :string
 
-        # Create from BinData chunk structure
-        def self.from_bindata(bindata_chunk, offset = 0)
+        # Create from a chunk one of the gem's readers produced
+        #
+        # @param read_chunk [Readers::ChunkRecord, BinData::ChunkStructure] a
+        #   chunk read by the validator's reader
+        # @param offset [Integer] byte offset of the chunk in the file
+        # @return [Chunk]
+        def self.from_bindata(read_chunk, offset = 0)
           new(
-            type: bindata_chunk.type,
-            length: bindata_chunk.length,
-            data: bindata_chunk.data,
-            crc: bindata_chunk.crc,
+            type: read_chunk.type,
+            length: read_chunk.length,
+            data: read_chunk.data,
+            crc: read_chunk.crc,
             offset: offset,
             # valid_crc will be set by ValidationService
           )

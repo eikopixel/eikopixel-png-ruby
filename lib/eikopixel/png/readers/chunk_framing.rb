@@ -32,7 +32,7 @@ module Eikopixel
         # CRC covers (ISO/IEC 15948 section 5.5).
         #
         # This is the single implementation of the chunk CRC: the validator's
-        # BinData chunk record and the input model both call it, so a chunk can
+        # chunk record and the input model both call it, so a chunk can
         # never be written with a CRC that the validator would reject.
         #
         # @param type [String] four-byte chunk type

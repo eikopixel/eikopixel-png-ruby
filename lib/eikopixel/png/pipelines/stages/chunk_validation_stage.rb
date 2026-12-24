@@ -62,7 +62,7 @@ module Eikopixel
 
           # Calculate CRC32 for a chunk
           #
-          # @param chunk [Object] BinData chunk
+          # @param chunk [Readers::ChunkRecord] chunk
           # @return [Integer] CRC32 value
           def calculate_crc(chunk)
             require "zlib"

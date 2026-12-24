@@ -19,7 +19,7 @@ module Eikopixel
 
         # Initialize validator with chunk and validation context
         #
-        # @param chunk [BinData::Record] The chunk to validate
+        # @param chunk [Readers::ChunkRecord] The chunk to validate
         # @param context [ValidationContext] The validation context
         def initialize(chunk, context = nil)
           @chunk = chunk
@@ -129,6 +129,10 @@ module Eikopixel
       end
 
       # Validation context maintains state during validation
+      #
+      # The findings it holds are Diagnostics::Finding records: frozen,
+      # Ractor-shareable, and materialized into Models::ValidationError by the
+      # result builder, in the Ractor that builds the report models.
       class ValidationContext
         attr_reader :errors, :chunks_seen, :file_info
 
@@ -150,10 +154,14 @@ module Eikopixel
         # @param message [String] The error message
         # @param severity [Symbol] :error, :warning, or :info
         # @param offset [Integer] File offset of the error
+        # @return [Diagnostics::Finding]
         def add_error(chunk_type:, message:, severity: :error, offset: nil)
-          @errors << Models::ValidationError.public_send(
-            severity, message, chunk_type: chunk_type, chunk_offset: offset
+          finding = Diagnostics::Finding.new(
+            severity: severity.to_s, message: message,
+            chunk_type: chunk_type, chunk_offset: offset
           )
+          @errors << finding
+          finding
         end
 
         # Add a cataloged conformance diagnostic to the context
@@ -165,17 +173,17 @@ module Eikopixel
         # @param message [String] rendered finding text
         # @param detail [Hash] chunk_type:, offset:, chunk_index:, field:,
         #   expected:, actual:, citation_note:
-        # @return [Models::ValidationError] the stored diagnostic
+        # @return [Diagnostics::Finding] the stored finding
         def add_diagnostic(id, message, **detail)
-          diagnostic = Diagnostics::Builder.build(id, message, **detail)
-          @errors << diagnostic
-          diagnostic
+          finding = Diagnostics::Builder.build(id, message, **detail)
+          @errors << finding
+          finding
         end
 
         # Record that a chunk type has been seen
         #
         # @param chunk_type [String] The chunk type
-        # @param chunk [BinData::Record] The chunk
+        # @param chunk [Readers::ChunkRecord] The chunk
         def record_chunk(chunk_type, chunk = nil)
           @chunks_seen[chunk_type] ||= []
           @chunks_seen[chunk_type] << chunk if chunk

@@ -19,18 +19,21 @@ module Eikopixel
         DEFAULT_ENABLED = true
 
         class << self
-          # Get global singleton instance
+          # Get this Ractor's cache
           #
-          # @return [ValidationCache] Global cache instance
+          # The cache is CONTEXT: cached results belong to the Ractor that
+          # produced them, so no Ractor serves another Ractor's entry.
+          #
+          # @return [ValidationCache] this Ractor's cache
           def instance
-            @instance ||= new
+            Eikopixel::Png.context.validation_cache
           end
 
-          # Reset global cache
+          # Reset this Ractor's cache
           #
-          # @return [void]
+          # @return [ValidationCache] the new cache
           def reset!
-            @instance = new
+            Eikopixel::Png.context.validation_cache = new
           end
         end
 

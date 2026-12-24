@@ -4,7 +4,7 @@ require "spec_helper"
 
 RSpec.describe Eikopixel::Png::Services::ResultBuilder do
   let(:context) { Eikopixel::Png::Validators::ValidationContext.new }
-  let(:reader) { double("reader", file_size: 8) }
+  let(:reader) { Struct.new(:file_size, keyword_init: true).new(file_size: 8) }
   let(:analysis) { described_class.new(reader, "x.png", context, []).build }
   let(:errors) { analysis.validation_result.errors }
 
@@ -20,10 +20,11 @@ RSpec.describe Eikopixel::Png::Services::ResultBuilder do
                            chunk_type: "PLTE", offset: 33)
   end
 
-  it "appends each context diagnostic itself, not a message-only copy" do
-    expect(errors).to eq(context.all_errors + context.all_warnings +
-                         context.all_info)
-    expect(errors.first).to equal(context.all_errors.first)
+  it "carries each context finding intact, not as a message-only copy" do
+    findings = context.all_errors + context.all_warnings + context.all_info
+
+    expect(errors.map(&:requirement_id)).to eq(findings.map(&:requirement_id))
+    expect(errors.map(&:to_lens_h)).to eq(findings.map(&:to_lens_h))
   end
 
   it "preserves identity, severity, location, citation and context exactly" do
