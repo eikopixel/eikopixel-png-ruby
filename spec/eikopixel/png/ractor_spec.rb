@@ -241,6 +241,25 @@ RSpec.describe "Eikopixel::Png context Ractor safety" do
     end
   end
 
+  describe "the main-Ractor predicate" do
+    it "answers true in the main Ractor and false in a worker" do
+      expect(Eikopixel::Png.main_ractor?).to be(true)
+      expect(ractor_result(Ractor.new { Eikopixel::Png.main_ractor? })).to be(false)
+    end
+
+    it "keeps the Ruby 3.4-only spelling out of the library" do
+      # 0.2.2 asked Ractor.main? and every validate on Ruby 3.0-3.3 raised
+      # NoMethodError; the gem supports those Rubies, so no library file may
+      # call it (comments excluded).
+      lib = File.expand_path("../../lib", __dir__)
+      offenders = Dir.glob(File.join(lib, "**/*.rb")).select do |path|
+        File.foreach(path).any? { |line| !line.strip.start_with?("#") && line.include?("Ractor.main?") }
+      end
+
+      expect(offenders).to be_empty
+    end
+  end
+
   describe "class-level state" do
     # The gem's own modules and classes carry no class-level instance
     # variables: a worker Ractor that writes one raises Ractor::IsolationError,

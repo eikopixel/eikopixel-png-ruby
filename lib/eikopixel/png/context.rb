@@ -166,6 +166,14 @@ module Eikopixel
       def context
         Context.current
       end
+
+      # Whether the caller runs in the main Ractor. Ractor.main? arrived in
+      # Ruby 3.4; this gem supports older Rubies, so the predicate is spelled
+      # out (0.2.2 called Ractor.main? and every validate on Ruby 3.0-3.3
+      # raised NoMethodError).
+      def main_ractor?
+        Ractor.current == Ractor.main
+      end
     end
   end
 end
