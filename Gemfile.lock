@@ -8,7 +8,7 @@ GIT
 PATH
   remote: .
   specs:
-    eikopixel-png (0.2.2)
+    eikopixel-png (0.2.3)
       bindata (~> 3.0.1)
       lens_core
       lutaml (~> 0.12.0)
