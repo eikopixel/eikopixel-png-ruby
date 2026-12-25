@@ -90,7 +90,7 @@ module Eikopixel
         # @raise [Eikopixel::Png::Error] in a worker Ractor, where the report
         #   model cannot be built
         def validate
-          unless Ractor.main?
+          unless Eikopixel::Png.main_ractor?
             raise Eikopixel::Png::Error,
                   "#{self.class}#validate builds Eikopixel::Png::Models::" \
                   "FileAnalysis, a lutaml model, and lutaml-model cannot " \
