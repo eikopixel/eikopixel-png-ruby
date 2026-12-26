@@ -11,7 +11,7 @@ PATH
     eikopixel-png (0.2.3)
       bindata (~> 3.0.1)
       lens_core
-      lutaml (~> 0.12.0)
+      lutaml (~> 0.12.48)
       paint (~> 2.3)
       thor (~> 1.4)
       yeptris (~> 0.6.59)
@@ -79,20 +79,121 @@ GEM
     liquid (5.14.1)
       bigdecimal
       strscan (>= 3.1.1)
-    lutaml (0.12.5)
+    lutaml (0.12.49)
       base64 (>= 0.1.1)
       bigdecimal
       canon
       concurrent-ruby
       liquid (~> 5.14)
-      moxml (~> 0.6.23)
+      moxml (~> 0.6.55)
+      ostruct
+      parsanol (~> 1.7)
+      rb_sys (~> 0.9.130)
+      rubyzip (~> 3.7)
+      thor (~> 1.4)
+    lutaml (0.12.49-aarch64-linux-gnu)
+      base64 (>= 0.1.1)
+      bigdecimal
+      canon
+      concurrent-ruby
+      liquid (~> 5.14)
+      moxml (~> 0.6.55)
+      ostruct
+      parsanol (~> 1.7)
+      rubyzip (~> 3.7)
+      thor (~> 1.4)
+    lutaml (0.12.49-aarch64-linux-musl)
+      base64 (>= 0.1.1)
+      bigdecimal
+      canon
+      concurrent-ruby
+      liquid (~> 5.14)
+      moxml (~> 0.6.55)
+      ostruct
+      parsanol (~> 1.7)
+      rubyzip (~> 3.7)
+      thor (~> 1.4)
+    lutaml (0.12.49-arm-linux-gnu)
+      base64 (>= 0.1.1)
+      bigdecimal
+      canon
+      concurrent-ruby
+      liquid (~> 5.14)
+      moxml (~> 0.6.55)
+      ostruct
+      parsanol (~> 1.7)
+      rubyzip (~> 3.7)
+      thor (~> 1.4)
+    lutaml (0.12.49-arm-linux-musl)
+      base64 (>= 0.1.1)
+      bigdecimal
+      canon
+      concurrent-ruby
+      liquid (~> 5.14)
+      moxml (~> 0.6.55)
+      ostruct
+      parsanol (~> 1.7)
+      rubyzip (~> 3.7)
+      thor (~> 1.4)
+    lutaml (0.12.49-arm64-darwin)
+      base64 (>= 0.1.1)
+      bigdecimal
+      canon
+      concurrent-ruby
+      liquid (~> 5.14)
+      moxml (~> 0.6.55)
+      ostruct
+      parsanol (~> 1.7)
+      rubyzip (~> 3.7)
+      thor (~> 1.4)
+    lutaml (0.12.49-x64-mingw-ucrt)
+      base64 (>= 0.1.1)
+      bigdecimal
+      canon
+      concurrent-ruby
+      liquid (~> 5.14)
+      moxml (~> 0.6.55)
+      ostruct
+      parsanol (~> 1.7)
+      rubyzip (~> 3.7)
+      thor (~> 1.4)
+    lutaml (0.12.49-x86_64-darwin)
+      base64 (>= 0.1.1)
+      bigdecimal
+      canon
+      concurrent-ruby
+      liquid (~> 5.14)
+      moxml (~> 0.6.55)
+      ostruct
+      parsanol (~> 1.7)
+      rubyzip (~> 3.7)
+      thor (~> 1.4)
+    lutaml (0.12.49-x86_64-linux-gnu)
+      base64 (>= 0.1.1)
+      bigdecimal
+      canon
+      concurrent-ruby
+      liquid (~> 5.14)
+      moxml (~> 0.6.55)
+      ostruct
+      parsanol (~> 1.7)
+      rubyzip (~> 3.7)
+      thor (~> 1.4)
+    lutaml (0.12.49-x86_64-linux-musl)
+      base64 (>= 0.1.1)
+      bigdecimal
+      canon
+      concurrent-ruby
+      liquid (~> 5.14)
+      moxml (~> 0.6.55)
       ostruct
       parsanol (~> 1.7)
       rubyzip (~> 3.7)
       thor (~> 1.4)
     memo_wise (1.13.0)
-    moxml (0.6.47)
+    moxml (0.6.76)
       rexml
+      yeptris
     openssl (3.3.3)
     ostruct (0.6.3)
     paint (2.3.0)
