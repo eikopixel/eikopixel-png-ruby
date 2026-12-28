@@ -40,12 +40,12 @@ RSpec.describe Eikopixel::Png::Validators::BaseValidator do
   end
 
   describe "#add_error" do
-    it "stores a cataloged diagnostic with identity, citation and location" do
+    it "stores a cataloged finding with identity, citation and location" do
       validator.send(:add_error, "png.IHDR.width-zero", "test error",
                      field: "width", expected: ">0", actual: 0)
       diagnostic = context.errors.first
       expect(context.errors.size).to eq(1)
-      expect(diagnostic).to be_a(Eikopixel::Png::Models::ValidationError)
+      expect(diagnostic).to be_a(Eikopixel::Png::Diagnostics::Finding)
       expect(diagnostic).to have_attributes(
         requirement_id: "png.IHDR.width-zero", message: "test error",
         severity: "error", error_type: "value", chunk_type: "TEST",

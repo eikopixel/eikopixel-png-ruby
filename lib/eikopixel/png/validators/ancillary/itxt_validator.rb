@@ -33,7 +33,7 @@ module Eikopixel
           MAX_KEYWORD_LENGTH = 79
 
           # Latin-1 printable characters (space to tilde + high ASCII)
-          PRINTABLE_LATIN1 = (32..126).to_a + (161..255).to_a
+          PRINTABLE_LATIN1 = Ractor.make_shareable((32..126).to_a + (161..255).to_a)
 
           # Valid compression flag values
           UNCOMPRESSED = 0

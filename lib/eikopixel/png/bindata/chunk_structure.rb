@@ -40,6 +40,11 @@ module Eikopixel
         # Standalone streamed chunks have no parent to supply their file offset.
         attr_writer :source_offset
 
+        # The CRC verdict a reader that validates while framing cached for this
+        # chunk, or nil when it cached none. Readers::ChunkRecord carries the
+        # same accessor, so a consumer can hand either record to the services.
+        attr_accessor :cached_crc_valid
+
         def abs_offset
           @source_offset || super
         end
@@ -77,8 +82,13 @@ module Eikopixel
 
         # Check if the stored CRC matches the calculated CRC
         #
+        # A verdict a reader cached while framing is returned as is.
+        #
         # @return [Boolean] true if CRC is valid, false otherwise
         def crc_valid?
+          cached = cached_crc_valid
+          return cached unless cached.nil?
+
           crc == calculated_crc
         end
 

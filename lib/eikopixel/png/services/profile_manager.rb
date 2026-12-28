@@ -14,96 +14,105 @@ module Eikopixel
       # Profiles can be loaded from YAML configuration files or use built-in defaults.
       #
       class ProfileManager
-        # Built-in validation profiles (fallback if YAML not available)
-        BUILTIN_PROFILES = {
-          # Minimal valid PNG - only critical chunks
-          minimal: {
-            name: "Minimal",
-            description: "Minimal valid PNG with only critical chunks",
-            required_chunks: %w[IHDR IDAT IEND],
-            optional_chunks: [],
-            prohibited_chunks: [],
-          },
+        # Built-in validation profiles, overridden by a profile of the same
+        # name in config/validation_profiles.yml.
+        #
+        # GLOBAL READ-ONLY: deep-frozen and shareable, like the merged table.
+        BUILTIN_PROFILES = Ractor.make_shareable(
+          {
+            # Minimal valid PNG - only critical chunks
+            minimal: {
+              name: "Minimal",
+              description: "Minimal valid PNG with only critical chunks",
+              required_chunks: %w[IHDR IDAT IEND],
+              optional_chunks: [],
+              prohibited_chunks: [],
+            },
 
-          # Web-optimized PNG
-          web: {
-            name: "Web",
-            description: "Optimized for web browsers",
-            required_chunks: %w[IHDR IDAT IEND],
-            optional_chunks: %w[
-              gAMA sRGB pHYs tEXt zTXt iTXt tIME
-              bKGD tRNS PLTE
-            ],
-            prohibited_chunks: %w[iCCP cHRM sBIT],
-          },
+            # Web-optimized PNG
+            web: {
+              name: "Web",
+              description: "Optimized for web browsers",
+              required_chunks: %w[IHDR IDAT IEND],
+              optional_chunks: %w[
+                gAMA sRGB pHYs tEXt zTXt iTXt tIME
+                bKGD tRNS PLTE
+              ],
+              prohibited_chunks: %w[iCCP cHRM sBIT],
+            },
 
-          # Print-quality PNG
-          print: {
-            name: "Print",
-            description: "High quality for printing",
-            required_chunks: %w[IHDR IDAT IEND pHYs],
-            optional_chunks: %w[
-              gAMA sRGB cHRM iCCP sBIT
-              tEXt zTXt iTXt tIME
-              bKGD tRNS PLTE
-            ],
-            prohibited_chunks: [],
-          },
+            # Print-quality PNG
+            print: {
+              name: "Print",
+              description: "High quality for printing",
+              required_chunks: %w[IHDR IDAT IEND pHYs],
+              optional_chunks: %w[
+                gAMA sRGB cHRM iCCP sBIT
+                tEXt zTXt iTXt tIME
+                bKGD tRNS PLTE
+              ],
+              prohibited_chunks: [],
+            },
 
-          # Archive PNG - maximum metadata
-          archive: {
-            name: "Archive",
-            description: "Long-term preservation with full metadata",
-            required_chunks: %w[IHDR IDAT IEND tIME],
-            optional_chunks: %w[
-              gAMA sRGB cHRM iCCP sBIT
-              pHYs tEXt zTXt iTXt
-              bKGD tRNS hIST sPLT PLTE
-              oFFs pCAL sCAL sTER
-            ],
-            prohibited_chunks: [],
-          },
+            # Archive PNG - maximum metadata
+            archive: {
+              name: "Archive",
+              description: "Long-term preservation with full metadata",
+              required_chunks: %w[IHDR IDAT IEND tIME],
+              optional_chunks: %w[
+                gAMA sRGB cHRM iCCP sBIT
+                pHYs tEXt zTXt iTXt
+                bKGD tRNS hIST sPLT PLTE
+                oFFs pCAL sCAL sTER
+              ],
+              prohibited_chunks: [],
+            },
 
-          # Strict PNG specification compliance
-          strict: {
-            name: "Strict",
-            description: "Full PNG specification compliance",
-            required_chunks: %w[IHDR IDAT IEND],
-            optional_chunks: %w[
-              PLTE
-              gAMA sRGB cHRM iCCP sBIT cICP mDCv
-              pHYs tEXt zTXt iTXt tIME
-              bKGD tRNS hIST sPLT
-              oFFs pCAL sCAL sTER
-            ],
-            prohibited_chunks: [],
-          },
+            # Strict PNG specification compliance
+            strict: {
+              name: "Strict",
+              description: "Full PNG specification compliance",
+              required_chunks: %w[IHDR IDAT IEND],
+              optional_chunks: %w[
+                PLTE
+                gAMA sRGB cHRM iCCP sBIT cICP mDCv
+                pHYs tEXt zTXt iTXt tIME
+                bKGD tRNS hIST sPLT
+                oFFs pCAL sCAL sTER
+              ],
+              prohibited_chunks: [],
+            },
 
-          # Default profile - permissive
-          default: {
-            name: "Default",
-            description: "Permissive validation (all standard chunks allowed)",
-            required_chunks: %w[IHDR IDAT IEND],
-            optional_chunks: %w[
-              PLTE
-              gAMA sRGB cHRM iCCP sBIT cICP mDCv
-              pHYs tEXt zTXt iTXt tIME
-              bKGD tRNS hIST sPLT
-              oFFs pCAL sCAL sTER
-            ],
-            prohibited_chunks: [],
+            # Default profile - permissive
+            default: {
+              name: "Default",
+              description: "Permissive validation (all standard chunks allowed)",
+              required_chunks: %w[IHDR IDAT IEND],
+              optional_chunks: %w[
+                PLTE
+                gAMA sRGB cHRM iCCP sBIT cICP mDCv
+                pHYs tEXt zTXt iTXt tIME
+                bKGD tRNS hIST sPLT
+                oFFs pCAL sCAL sTER
+              ],
+              prohibited_chunks: [],
+            },
           },
-        }.freeze
+        )
+
+        # The YAML profile document shipped with the gem. Frozen, so a worker
+        # Ractor can read the path (an unfrozen String constant is
+        # unshareable).
+        YAML_PATH = File.expand_path("../../config/validation_profiles.yml",
+                                     __dir__).freeze
 
         class << self
           # Get profile by name
           #
-          # Loads from YAML if available, otherwise uses built-in profiles
-          #
           # @param name [Symbol, String] Profile name
           # @return [Hash, nil] Profile configuration or nil if not found
           def get_profile(name)
-            profiles_from_yaml[name.to_sym] || BUILTIN_PROFILES[name.to_sym]
+            PROFILES[name.to_sym]
           end
 
           # Check if a profile exists
@@ -111,15 +120,14 @@ module Eikopixel
           # @param name [Symbol, String] Profile name
           # @return [Boolean] True if profile exists
           def profile_exists?(name)
-            sym_name = name.to_sym
-            profiles_from_yaml.key?(sym_name) || BUILTIN_PROFILES.key?(sym_name)
+            PROFILES.key?(name.to_sym)
           end
 
           # Get all available profile names
           #
           # @return [Array<Symbol>] List of profile names
           def available_profiles
-            (profiles_from_yaml.keys | BUILTIN_PROFILES.keys).uniq.sort
+            PROFILES.keys.sort
           end
 
           # Get profile information
@@ -239,29 +247,25 @@ module Eikopixel
 
           # Reload profiles from YAML
           #
-          # @return [void]
+          # Kept for API compatibility. Profiles are GLOBAL READ-ONLY: the
+          # table is read once while the gem loads and is never written again,
+          # so there is no memo to invalidate. Returns the profile table.
+          #
+          # @return [Hash] the profile table
           def reload_yaml_profiles!
-            @profiles_from_yaml = nil
+            PROFILES
           end
 
           private
 
-          # Load profiles from YAML configuration file
-          #
-          # @return [Hash] Profiles loaded from YAML
-          def profiles_from_yaml
-            @profiles_from_yaml ||= load_yaml_profiles
-          end
-
           # Load profiles from YAML file
           #
-          # @return [Hash] Loaded profiles or empty hash if file not found
+          # @return [Hash] Profiles loaded from YAML or empty hash if the
+          #   document cannot be read
           def load_yaml_profiles
-            config_path = File.join(File.dirname(__FILE__),
-                                    "../../config/validation_profiles.yml")
-            return {} unless File.exist?(config_path)
+            return {} unless File.exist?(YAML_PATH)
 
-            YamlIO.load_file(config_path).transform_keys(&:to_sym)
+            YamlIO.load_file(YAML_PATH).transform_keys(&:to_sym)
           rescue StandardError => e
             warn "Failed to load profiles from YAML: #{e.message}"
             {}
@@ -316,6 +320,12 @@ module Eikopixel
                                                     citation_note: note)
           end
         end
+
+        # GLOBAL READ-ONLY: every selectable profile — the YAML profiles over
+        # the built-in ones — read once while this file loads, deep-frozen and
+        # shared with every Ractor. Never written again: a later write is a
+        # bug.
+        PROFILES = Ractor.make_shareable(BUILTIN_PROFILES.merge(load_yaml_profiles))
       end
     end
   end

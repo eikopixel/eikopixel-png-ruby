@@ -3,6 +3,7 @@
 require_relative "../bindata/png_file"
 require_relative "format_dispatch"
 require_relative "chunk_framing"
+require_relative "file_structure"
 require "stringio"
 
 module Eikopixel
@@ -51,7 +52,7 @@ module Eikopixel
 
         # Read the entire PNG file structure
         #
-        # @return [BinData::PngFile] the complete PNG file structure
+        # @return [FileStructure] the complete file structure
         def read
           return @png if @png
 
@@ -60,9 +61,8 @@ module Eikopixel
                    else
                      bounded_nonseekable_source { |signature| return short_signature_result(signature) }
                    end
-          @png = BinData::PngFile.read(source)
+          @png = FileStructure.read(source)
 
-          # BinData otherwise sums all preceding frames for each abs_offset.
           # Record source positions in the same pass that counts chunk bytes.
           @png.chunks.each do |chunk|
             chunk.source_offset = 8 + @total_bytes_read
@@ -125,21 +125,21 @@ module Eikopixel
           @io.close if @owns_io && @io && !@io.closed?
         end
 
-        # Read file from path and return PNG structure
+        # Read file from path and return the file structure
         #
         # @param path [String] path to PNG file
-        # @return [BinData::PngFile] the PNG file structure
+        # @return [FileStructure] the file structure
         def self.read_file(path)
           File.open(path, "rb") do |f|
             new(f).read
           end
         end
 
-        # Read file from path and yield PNG structure to block
+        # Read file from path and yield the file structure to a block
         #
         # @param path [String] path to PNG file
-        # @yield [png] The PNG file structure
-        # @yieldparam png [BinData::PngFile] the PNG structure
+        # @yield [png] The file structure
+        # @yieldparam png [FileStructure] the file structure
         # @return [Object] result of the block
         def self.open(path)
           File.open(path, "rb") do |f|
@@ -151,14 +151,14 @@ module Eikopixel
         private
 
         def short_signature_result(signature)
-          # Keep the original bytes for the diagnostic. BinData pads its
-          # fixed-width signature field when a short value is assigned.
+          # Keep the original bytes for the diagnostic: a short signature is
+          # the finding, and the file has no chunk frames.
           @short_signature = signature
-          @png = BinData::PngFile.new(signature: signature)
+          @png = FileStructure.new(signature: signature)
         end
 
         # Walk the chunk framing and stop at the first invalid declared length,
-        # so BinData only ever sees the well-framed prefix.
+        # so the structure reader only ever sees the well-framed prefix.
         #
         def bounded_source
           @io.rewind

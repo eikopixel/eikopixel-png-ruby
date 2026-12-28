@@ -2,6 +2,19 @@
 
 require "spec_helper"
 
+# A reader over an already-framed chunk list: the reader surface the
+# orchestrator and the services read (signature, chunks, size, framing).
+FramedChunkReader = Struct.new(:chunks, :signature, :file_size,
+                               keyword_init: true) do
+  def each_chunk(&block)
+    chunks.each(&block)
+  end
+
+  def framing_error
+    nil
+  end
+end
+
 RSpec.describe Eikopixel::Png::Services::ValidationOrchestrator do
   describe "#validate" do
     context "with valid PNG structure" do
@@ -10,9 +23,9 @@ RSpec.describe Eikopixel::Png::Services::ValidationOrchestrator do
 
       let(:valid_chunks) do
         [
-          create_bindata_chunk("IHDR", 0, 13),
-          create_bindata_chunk("IDAT", 21, 100),
-          create_bindata_chunk("IEND", 133, 0),
+          create_chunk("IHDR", 0, 13),
+          create_chunk("IDAT", 21, 100),
+          create_chunk("IEND", 133, 0),
         ]
       end
 
@@ -44,8 +57,8 @@ RSpec.describe Eikopixel::Png::Services::ValidationOrchestrator do
 
       let(:chunks_without_ihdr) do
         [
-          create_bindata_chunk("IDAT", 0, 100),
-          create_bindata_chunk("IEND", 112, 0),
+          create_chunk("IDAT", 0, 100),
+          create_chunk("IEND", 112, 0),
         ]
       end
 
@@ -63,8 +76,8 @@ RSpec.describe Eikopixel::Png::Services::ValidationOrchestrator do
 
       let(:chunks_without_iend) do
         [
-          create_bindata_chunk("IHDR", 0, 13),
-          create_bindata_chunk("IDAT", 21, 100),
+          create_chunk("IHDR", 0, 13),
+          create_chunk("IDAT", 21, 100),
         ]
       end
 
@@ -82,8 +95,8 @@ RSpec.describe Eikopixel::Png::Services::ValidationOrchestrator do
 
       let(:chunks_without_idat) do
         [
-          create_bindata_chunk("IHDR", 0, 13),
-          create_bindata_chunk("IEND", 21, 0),
+          create_chunk("IHDR", 0, 13),
+          create_chunk("IEND", 21, 0),
         ]
       end
 
@@ -101,10 +114,10 @@ RSpec.describe Eikopixel::Png::Services::ValidationOrchestrator do
 
       let(:chunks_with_unknown_critical) do
         [
-          create_bindata_chunk("IHDR", 0, 13),
-          create_bindata_chunk("ABCD", 21, 10), # Unknown critical (uppercase first letter)
-          create_bindata_chunk("IDAT", 43, 100),
-          create_bindata_chunk("IEND", 155, 0),
+          create_chunk("IHDR", 0, 13),
+          create_chunk("ABCD", 21, 10), # Unknown critical (uppercase first letter)
+          create_chunk("IDAT", 43, 100),
+          create_chunk("IEND", 155, 0),
         ]
       end
 
@@ -124,10 +137,10 @@ RSpec.describe Eikopixel::Png::Services::ValidationOrchestrator do
 
       let(:chunks_with_unknown_ancillary) do
         [
-          create_bindata_chunk("IHDR", 0, 13),
-          create_bindata_chunk("abcd", 21, 10), # Unknown ancillary (lowercase first letter)
-          create_bindata_chunk("IDAT", 43, 100),
-          create_bindata_chunk("IEND", 155, 0),
+          create_chunk("IHDR", 0, 13),
+          create_chunk("abcd", 21, 10), # Unknown ancillary (lowercase first letter)
+          create_chunk("IDAT", 43, 100),
+          create_chunk("IEND", 155, 0),
         ]
       end
 
@@ -148,11 +161,12 @@ RSpec.describe Eikopixel::Png::Services::ValidationOrchestrator do
     let(:mng_sig) { [0x8A, 0x4D, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A].pack("C*") }
     let(:jng_sig) { [0x8B, 0x4A, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A].pack("C*") }
 
-    # Validate a mock stream of [type, length] pairs under the given signature.
+    # Validate a stream of chunk types under the given signature, laid out
+    # from the first byte after the signature.
     def run(signature, types)
       offset = 8
       chunks = types.map do |type|
-        chunk = create_bindata_chunk(type, offset, type == "IDAT" ? 4 : 0)
+        chunk = create_chunk(type, offset, type == "IDAT" ? 4 : 0)
         offset += 12 + chunk.length
         chunk
       end
@@ -238,7 +252,8 @@ RSpec.describe Eikopixel::Png::Services::ValidationOrchestrator do
       result, = run(png_sig, %w[IHDR IEND IDAT])
       moved = result.errors.find { |e| e.requirement_id == "png.IEND.last-chunk" }
       expect(moved).to have_attributes(chunk_type: "IEND", chunk_index: 1, severity: "error")
-      expect(moved.chunk_offset).to eq(8 + 12 + 0)
+      # 8-byte signature + 12-byte IHDR framing + the 13 bytes of IHDR data
+      expect(moved.chunk_offset).to eq(8 + 12 + 13)
       expect(moved.citation_label).to include("5.6")
 
       result, = run(png_sig, %w[IHDR IDAT])
@@ -247,21 +262,15 @@ RSpec.describe Eikopixel::Png::Services::ValidationOrchestrator do
     end
   end
 
-  # Helper to create a mock reader
+  # Helper for a reader that yields the given chunks
   def create_mock_reader(chunks, signature = [137, 80, 78, 71, 13, 10, 26, 10].pack("C*"))
-    reader = double("Reader")
-    allow(reader).to receive(:each_chunk) do |&block|
-      chunks.each(&block)
-    end
-    allow(reader).to receive_messages(signature: signature, file_size: 1000)
-    reader
+    FramedChunkReader.new(chunks: chunks, signature: signature, file_size: 1000)
   end
 
-  # Helper to create a BinData chunk-like object
-  def create_bindata_chunk(type, offset, length)
+  # Helper to create a chunk the readers produce, at the given file offset
+  def create_chunk(type, offset, length)
     require "zlib"
 
-    # Create mock data based on chunk type
     data = case type
            when "IHDR"
              # Valid IHDR: width(4) height(4) bit_depth(1) color_type(1) compression(1) filter(1) interlace(1)
@@ -273,14 +282,9 @@ RSpec.describe Eikopixel::Png::Services::ValidationOrchestrator do
              "\x00" * length
            end
 
-    # Calculate CRC (chunk_type + data)
-    crc = Zlib.crc32(type + data)
-
-    # Create a double that mimics BinData chunk structure
-    chunk = double("BinDataChunk")
-    allow(chunk).to receive_messages(chunk_type: type, type: type,
-                                     length: length, data: data, chunk_data: data, crc: crc, abs_offset: offset, crc_valid?: true)
-
-    chunk
+    Eikopixel::Png::Readers::ChunkRecord.new(
+      data_length: data.bytesize, chunk_type: type, chunk_data: data,
+      crc: Zlib.crc32(type + data)
+    ).tap { |chunk| chunk.source_offset = offset }
   end
 end

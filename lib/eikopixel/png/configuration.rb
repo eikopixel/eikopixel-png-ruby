@@ -16,18 +16,22 @@ module Eikopixel
                     :optimization_percentages, :size_thresholds
 
       class << self
-        # Get the singleton instance
+        # Get this Ractor's configuration
+        #
+        # The configuration is CONTEXT: each Ractor configures itself, and no
+        # Ractor reaches another's settings. A class-level instance variable
+        # would raise Ractor::IsolationError from a worker Ractor.
         #
         # @return [Configuration] Configuration instance
         def instance
-          @instance ||= new
+          Eikopixel::Png.context.configuration
         end
 
-        # Reset configuration to defaults
+        # Reset this Ractor's configuration to defaults
         #
-        # @return [void]
+        # @return [Configuration] the new configuration
         def reset!
-          @instance = new
+          Eikopixel::Png.context.configuration = new
         end
       end
 

@@ -49,10 +49,12 @@ module Eikopixel
         MAX_DIMENSION = (2**31) - 1
 
         # Adam7 pass origins and strides, as x, y, x stride, y stride.
-        ADAM7_PASSES = [
-          [0, 0, 8, 8], [4, 0, 8, 8], [0, 4, 4, 8], [2, 0, 4, 4],
-          [0, 2, 2, 4], [1, 0, 2, 2], [0, 1, 1, 2]
-        ].freeze
+        ADAM7_PASSES = Ractor.make_shareable(
+          [
+            [0, 0, 8, 8], [4, 0, 8, 8], [0, 4, 4, 8], [2, 0, 4, 4],
+            [0, 2, 2, 4], [1, 0, 2, 2], [0, 1, 1, 2]
+          ],
+        )
 
         # The color type's name, for example "palette".
         #

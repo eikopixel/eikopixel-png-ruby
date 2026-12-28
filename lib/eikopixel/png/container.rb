@@ -76,11 +76,14 @@ module Eikopixel
           Reporters::ReporterFactory.create(**options)
         end
 
-        # Get the profile manager singleton
+        # Get this Ractor's profile manager
+        #
+        # The manager is CONTEXT (per Ractor); the profile definitions it
+        # reads are GLOBAL READ-ONLY (Services::ProfileManager::PROFILES).
         #
         # @return [ProfileManager] Profile manager instance
         def profile_manager
-          @profile_manager ||= Services::ProfileManager.new
+          Eikopixel::Png.context.profile_manager
         end
 
         # Create an analysis manager
@@ -103,11 +106,11 @@ module Eikopixel
         end
         alias_method :validation_service, :validation_orchestrator
 
-        # Reset container state
+        # Reset this Ractor's container state
         #
-        # Clears cached instances (useful for testing)
+        # Clears this Ractor's cached instances (useful for testing)
         def reset!
-          @profile_manager = nil
+          Eikopixel::Png.context.delete(:profile_manager)
         end
       end
     end

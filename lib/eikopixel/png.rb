@@ -6,8 +6,14 @@ require "lutaml/model"
 require "thor"
 
 require_relative "png/version"
+require_relative "png/context"
 
-# Configure lutaml-model for YAML/JSON serialization
+# Configure lutaml-model for YAML/JSON serialization.
+#
+# This is the one global this gem writes, and it writes it once, in the main
+# Ractor, while the gem loads: adapter selection is process-wide third-party
+# configuration, so it is GLOBAL READ-ONLY from every Ractor's point of view
+# and no code path in this gem writes it again.
 Lutaml::Model::Config.configure do |config|
   config.yaml_adapter_type = :yeptris
   config.json_adapter_type = :standard_json
@@ -76,6 +82,7 @@ module Eikopixel
 
     # Load domain models (Phase 3 & 10 - implemented)
     require_relative "png/diagnostics/location"
+    require_relative "png/diagnostics/finding"
     require_relative "png/models/decoded_chunk_data"
     require_relative "png/models/chunk"
     require_relative "png/models/validation_error"
@@ -89,14 +96,19 @@ module Eikopixel
     require_relative "png/diagnostics/catalog"
     require_relative "png/diagnostics/builder"
 
-    # Load base validator and registry (Phase 4 optimization: lazy validator loading)
-    # All validators are loaded on-demand by chunk_registry
+    # Load base validator and registry.
+    # The registry loads every validator once, here, and publishes the
+    # type-to-class table as a shareable constant.
     require_relative "png/validators/base_validator"
     require_relative "png/validators/chunk_registry"
+
+    # Load the conformance answer (the Ractor-safe form of a result)
+    require_relative "png/analysis"
 
     # Load services (Phase 9 - implemented)
     require_relative "png/services/validation_service"
     require_relative "png/services/profile_manager"
+    require_relative "png/services/validation_cache"
 
     # Load analyzers (Phase 13 - Quick Win features)
     # Analyzers are lazy-loaded on-demand in validation_service.rb (Phase 3 optimization)

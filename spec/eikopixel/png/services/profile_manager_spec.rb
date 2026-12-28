@@ -108,7 +108,7 @@ RSpec.describe Eikopixel::Png::Services::ProfileManager do
       result = diagnostic_for("iCCP", "web")
       expect(result).to include(status: :error,
                                 message: "iCCP chunk prohibited in Web profile")
-      expect(result[:diagnostic]).to be_a(Eikopixel::Png::Models::ValidationError)
+      expect(result[:diagnostic]).to be_a(Eikopixel::Png::Diagnostics::Finding)
       expect(result[:diagnostic].message).to eq(result[:message])
     end
 

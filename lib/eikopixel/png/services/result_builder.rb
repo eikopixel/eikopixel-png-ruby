@@ -26,7 +26,7 @@ module Eikopixel
         # @param reader [Object] File reader (StreamingReader or FullLoadReader)
         # @param filepath [String] File path for reporting
         # @param context [ValidationContext] Validation context with results
-        # @param chunks [Array] Array of BinData chunks
+        # @param chunks [Array] chunks the reader produced
         # @param options [Hash] CLI options for conditional calculations
         def initialize(reader, filepath, context, chunks, options = {})
           @reader = reader
@@ -94,30 +94,27 @@ module Eikopixel
         def add_chunks_with_crc(result)
           crc_error_count = 0
 
-          @chunks.each do |bindata_chunk|
-            chunk = Models::Chunk.from_bindata(bindata_chunk,
-                                               bindata_chunk.abs_offset)
+          @chunks.each do |read_chunk|
+            chunk = Models::Chunk.from_bindata(read_chunk, read_chunk.abs_offset)
 
             # Cache IDAT data for streaming compression calculation
-            if bindata_chunk.chunk_type.to_s == "IDAT"
+            if read_chunk.chunk_type.to_s == "IDAT"
               @idat_data_cache ||= ""
-              @idat_data_cache += bindata_chunk.data.to_s
+              @idat_data_cache += read_chunk.data.to_s
             end
 
-            # Validate CRC using cached result if available
-            expected_crc = bindata_chunk.crc
+            # Validate CRC, reusing the verdict the reader cached while framing
+            expected_crc = read_chunk.crc
             chunk.crc_expected = format_hex(expected_crc)
 
-            # Check if reader already validated CRC (cached in @_crc_valid)
-            if bindata_chunk.instance_variable_defined?(:@_crc_valid)
-              # Use cached validation result
-              chunk.valid_crc = bindata_chunk.instance_variable_get(:@_crc_valid)
-              # Don't set crc_actual since we didn't recalculate it
-            else
-              # Calculate CRC if not cached
-              actual_crc = calculate_crc(bindata_chunk)
+            cached_verdict = read_chunk.cached_crc_valid
+            if cached_verdict.nil?
+              actual_crc = calculate_crc(read_chunk)
               chunk.crc_actual = format_hex(actual_crc)
               chunk.valid_crc = (expected_crc == actual_crc)
+            else
+              # Don't set crc_actual since we didn't recalculate it
+              chunk.valid_crc = cached_verdict
             end
 
             crc_error_count += 1 unless chunk.valid_crc
@@ -133,10 +130,12 @@ module Eikopixel
         # @param result [ValidationResult] Result to add messages to
         # @return [void]
         def add_context_messages(result)
-          # Each diagnostic is appended intact, grouped errors, warnings, info
+          # Each finding is appended intact, grouped errors, warnings, info.
+          # The model is materialized here, in the Ractor that builds the
+          # report: lutaml-model cannot construct one in a worker Ractor.
           [@context.all_errors, @context.all_warnings,
            @context.all_info].each do |group|
-            group.each { |diagnostic| result.add_error(diagnostic) }
+            group.each { |finding| result.add_error(finding.to_model) }
           end
         end
 
@@ -173,7 +172,7 @@ module Eikopixel
 
         # Calculate CRC32 for a chunk
         #
-        # @param chunk [Object] BinData chunk
+        # @param chunk [Readers::ChunkRecord] chunk
         # @return [Integer] CRC32 value
         def calculate_crc(chunk)
           require "zlib"

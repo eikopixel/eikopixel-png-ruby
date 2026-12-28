@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require_relative "../bindata/chunk_structure"
+require_relative "chunk_record"
 require_relative "format_dispatch"
 require_relative "chunk_framing"
 require "stringio"
@@ -81,7 +81,7 @@ module Eikopixel
         # remaining bytes ends the stream and is recorded in #framing_error;
         # nothing is allocated for it.
         #
-        # @return [BinData::ChunkStructure, nil] the next chunk, or nil if EOF
+        # @return [ChunkRecord, nil] the next chunk, or nil if EOF
         def read_chunk
           return nil if @framing_error
 
@@ -99,10 +99,9 @@ module Eikopixel
           # Track total bytes read (8 byte header + data + 4 byte CRC)
           @total_bytes_read += (12 + chunk.data_length)
 
-          # Validate CRC during reading if enabled and cache result
-          if @validate_crc
-            chunk.instance_variable_set(:@_crc_valid, chunk.crc_valid?)
-          end
+          # Validate CRC during reading if enabled, and cache the verdict on
+          # the record so no caller has to compute it again.
+          chunk.cached_crc_valid = chunk.crc_valid? if @validate_crc
 
           @chunks_read += 1
           chunk
@@ -120,7 +119,7 @@ module Eikopixel
                                                     total: ChunkFraming.size_of(@io)
                              )
                            end
-          BinData::ChunkStructure.read(@io) unless @framing_error
+          ChunkRecord.read(@io) unless @framing_error
         rescue EOFError
           nil
         end
@@ -130,14 +129,14 @@ module Eikopixel
           bytes, @framing_error = ChunkFraming.read_frame(
             @io, offset: offset, chunk_index: @chunks_read
           )
-          BinData::ChunkStructure.read(StringIO.new(bytes)) if bytes
+          ChunkRecord.read(StringIO.new(bytes)) if bytes
         end
         private :read_nonseekable_chunk
 
         # Iterate over all chunks in the file
         #
         # @yield [chunk] Each chunk in the file
-        # @yieldparam chunk [BinData::ChunkStructure] the current chunk
+        # @yieldparam chunk [ChunkRecord] the current chunk
         # @return [Integer] number of chunks read
         def each_chunk
           return enum_for(:each_chunk) unless block_given?
@@ -159,7 +158,7 @@ module Eikopixel
         # Note: This defeats the purpose of streaming for large files.
         # Use only when you need random access to chunks.
         #
-        # @return [Array<BinData::ChunkStructure>] all chunks
+        # @return [Array<ChunkRecord>] all chunks
         def read_all_chunks
           chunks = []
           each_chunk { |chunk| chunks << chunk }
@@ -169,7 +168,7 @@ module Eikopixel
         # Find the first chunk of a specific type
         #
         # @param type [String] chunk type to find
-        # @return [BinData::ChunkStructure, nil] the first matching chunk
+        # @return [ChunkRecord, nil] the first matching chunk
         def find_chunk(type)
           each_chunk do |chunk|
             return chunk if chunk.type == type
@@ -180,7 +179,7 @@ module Eikopixel
         # Collect all chunks of a specific type
         #
         # @param type [String] chunk type to find
-        # @return [Array<BinData::ChunkStructure>] all matching chunks
+        # @return [Array<ChunkRecord>] all matching chunks
         def find_chunks(type)
           chunks = []
           each_chunk do |chunk|
