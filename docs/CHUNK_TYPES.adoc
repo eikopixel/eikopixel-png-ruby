@@ -4,6 +4,8 @@
 
 Complete reference of all PNG, MNG, JNG, and APNG chunk types validated by Eikopixel::Png.
 
+For how much of this the fixture corpus exercises per release, see link:coverage/chunk_matrix.adoc[the chunk coverage matrix].
+
 == PNG Critical Chunks
 
 === IHDR (Image Header)

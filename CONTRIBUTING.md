@@ -208,6 +208,20 @@ confirm every change is explained by your change, then rerun
 `bundle exec rake diagnostics:check` and commit the goldens in their own
 reviewable commit. Never edit a golden by hand.
 
+### Coverage Matrix
+
+`docs/coverage/chunk_matrix.adoc` (generated from `chunk_matrix.yml`) records
+chunk and profile coverage across the fixture corpus, stamped with the gem
+version. Regenerate it whenever the version is bumped:
+
+```bash
+bundle exec rake coverage:matrix
+```
+
+Commit the regenerated files with the version bump. `rake release:prepare`
+runs this task for you. Never edit the matrix by hand; the freshness spec in
+`spec/coverage/chunk_matrix_spec.rb` fails CI when it is stale.
+
 ### Writing Tests
 
 Follow these principles:

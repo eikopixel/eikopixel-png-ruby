@@ -37,6 +37,7 @@ extensibility and maintainability.
 * *Clean Architecture*: Layered OO design following MECE principles
 * *Raster Input Model*: `Eikopixel::Png::Model` reads a PNG file into a typed document of chunks and writes the same bytes back, with typed views for 21 chunk types and an inspection API for geometry, palette, transparency, resolution, textual metadata and embedded profile
 * *CLI Interface*: Thor-based command-line tool with pngcheck-compatible options plus modern analysis features
+* *Coverage Matrix*: Per-release chunk and profile coverage across the fixture corpus, see link:docs/coverage/chunk_matrix.adoc[the chunk coverage matrix]
 * *Comprehensive Testing*: Extensive RSpec test suite — `bundle exec rake spec` runs it against the committed corpus, including pngsuite, MNG and JNG fixtures
 
 == Architecture
