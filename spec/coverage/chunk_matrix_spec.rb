@@ -21,6 +21,9 @@ RSpec.describe "Chunk coverage matrix" do
       [[row.fetch("subformat"), row.fetch("chunk")], row]
     end
     expect(measured.keys).to eq(measured.keys.sort)
+    expect(measured.fetch(%w[APNG acTL])).to include("seen" => 1, "checked" => 1)
+    expect(measured.fetch(%w[APNG fcTL])).to include("seen" => 2, "checked" => 2)
+    expect(measured.fetch(%w[APNG fdAT])).to include("seen" => 1, "checked" => 1)
     expect(measured.fetch(%w[PNG iDOT])).to include("seen" => 2, "checked" => 2)
     expect(measured.fetch(%w[PNG eXIf])).to include("seen" => 5, "checked" => 0)
     expect(measured.fetch(%w[MNG IHDR])).to include("seen" => 2, "checked" => 2)
@@ -29,10 +32,17 @@ RSpec.describe "Chunk coverage matrix" do
     expect(measured.fetch(%w[UNKNOWN IHDR])).to include("seen" => 6)
   end
 
+  it "groups the entire animation under APNG, including shared PNG chunks" do
+    animation = Eikopixel::Png::CoverageMatrix.new(fixtures: ["spec/fixtures/apng/two-frame.apng"])
+    rows = animation.build.fetch("measured")
+    expect(rows.map { |row| row.fetch("subformat") }.uniq).to eq(["APNG"])
+    expect(rows.map { |row| row.fetch("chunk") }).to include("IHDR", "IDAT", "IEND")
+  end
+
   it "counts every profile finding and subtracts distinct fired requirements" do
     expect(matrix.fetch("profile_diagnostics")).to eq(
-      "archive" => 216, "default" => 27, "minimal" => 27,
-      "print" => 211, "strict" => 27, "web" => 80
+      "archive" => 217, "default" => 27, "minimal" => 27,
+      "print" => 212, "strict" => 27, "web" => 80
     )
     missing = matrix.fetch("unfired_ids")
     expect(missing).to eq(missing.uniq.sort)

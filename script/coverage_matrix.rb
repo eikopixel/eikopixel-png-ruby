@@ -13,7 +13,7 @@ module Eikopixel
       ROOT = File.expand_path("..", __dir__)
       FORMAT_CATEGORIES = %i[apng mng jng].freeze
 
-      def initialize(fixtures: Dir.glob("spec/fixtures/{pngsuite,mng,jng,idot}/**/*.{png,mng,jng}", base: ROOT))
+      def initialize(fixtures: Dir.glob("spec/fixtures/{pngsuite,apng,mng,jng,idot}/**/*.{png,apng,mng,jng}", base: ROOT))
         @fixtures = fixtures.sort
       end
 
@@ -63,7 +63,7 @@ module Eikopixel
         by_chunk = Hash.new { |hash, key| hash[key] = Set.new }
         diagnostics = profiles.to_h { |name| [name, 0] }
         each_analysis(profiles) do |name, analysis|
-          format = analysis.file_type
+          format = subformat(analysis)
           if name == profiles.first
             analysis.coverage.counts.each do |type, counters|
               counts[[format, type]] += counters.fetch("seen")
@@ -83,6 +83,12 @@ module Eikopixel
           "profile_diagnostics" => diagnostics,
           "unfired_ids" => (catalog_ids - fired).to_a.sort,
         }
+      end
+
+      def subformat(analysis)
+        return "APNG" if analysis.file_type == "PNG" && analysis.coverage.counts.key?("acTL")
+
+        analysis.file_type
       end
 
       def each_analysis(profiles)
@@ -145,7 +151,8 @@ module Eikopixel
       def measurements(matrix)
         lines = [
           "== Fixture coverage", "",
-          "Each fixture contributes its chunks once, grouped by detected file type.",
+          "Each fixture contributes its chunks once, grouped by subformat.",
+          "PNG files containing an animation control chunk (acTL) count as APNG.",
           "Checked counts occurrences dispatched to registered validators.",
           "Distinct catalog requirements include findings across all profiles.",
           "Only observed chunk types are shown.", "",

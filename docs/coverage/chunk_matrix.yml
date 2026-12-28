@@ -598,6 +598,41 @@ chunks:
     strict: optional
     web: optional
 measured:
+- subformat: APNG
+  chunk: IDAT
+  seen: 1
+  checked: 1
+  requirement_count: 0
+- subformat: APNG
+  chunk: IEND
+  seen: 1
+  checked: 1
+  requirement_count: 0
+- subformat: APNG
+  chunk: IHDR
+  seen: 1
+  checked: 1
+  requirement_count: 0
+- subformat: APNG
+  chunk: acTL
+  seen: 1
+  checked: 1
+  requirement_count: 0
+- subformat: APNG
+  chunk: fcTL
+  seen: 2
+  checked: 2
+  requirement_count: 0
+- subformat: APNG
+  chunk: fdAT
+  seen: 1
+  checked: 1
+  requirement_count: 0
+- subformat: APNG
+  chunk: gAMA
+  seen: 1
+  checked: 1
+  requirement_count: 0
 - subformat: JNG
   chunk: IDAT
   seen: 1
@@ -774,10 +809,10 @@ measured:
   checked: 5
   requirement_count: 0
 profile_diagnostics:
-  archive: 216
+  archive: 217
   default: 27
   minimal: 27
-  print: 211
+  print: 212
   strict: 27
   web: 80
 unfired_ids:

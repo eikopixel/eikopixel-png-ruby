@@ -12,7 +12,7 @@ module Eikopixel
         OPERATIONS = %i[truncate crc length type duplicate reorder].freeze
         FIXTURES = {
           png: "pngsuite/basic/non_interlaced/basn0g01.png",
-          apng: "pngsuite/basic/non_interlaced/basn0g01.png",
+          apng: "apng/two-frame.apng",
           mng: "mng/valid-embedded-png.mng",
           jng: "jng/valid-minimal.jng",
         }.freeze
@@ -20,22 +20,7 @@ module Eikopixel
         attr_reader :bytes, :chunks
 
         def self.fixture(format)
-          bytes = File.binread(File.expand_path("../fixtures/#{FIXTURES.fetch(format)}", __dir__))
-          return bytes unless format == :apng
-
-          # There is no APNG fixture on disk. Wrap the PNG fixture as two
-          # identical frames, preserving its IHDR, compressed data and CRCs.
-          source = new(bytes, seed: 0)
-          width, height = source.chunks.first.byteslice(8, 8).unpack("NN")
-          control = [width, height, 0, 0, 1, 10, 0, 0]
-          first = frame("fcTL", [0, *control].pack("N5n2C2"))
-          second = frame("fcTL", [1, *control].pack("N5n2C2"))
-          image = source.chunks.select { |chunk| chunk.byteslice(4, 4) == "IDAT" }
-            .map { |chunk| chunk.byteslice(8, chunk.unpack1("N")) }.join
-          body = source.chunks.dup
-          body.insert(1, frame("acTL", [2, 0].pack("N2")), first)
-          body.insert(-2, second, frame("fdAT", [2].pack("N") + image))
-          bytes.byteslice(0, 8) + body.join
+          File.binread(File.expand_path("../fixtures/#{FIXTURES.fetch(format)}", __dir__))
         end
 
         def self.frame(type, data)
