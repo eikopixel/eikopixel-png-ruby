@@ -2,18 +2,49 @@
 
 require_relative "../../script/coverage_matrix"
 
-RSpec.describe "Static chunk coverage matrix" do
+RSpec.describe "Chunk coverage matrix" do
   subject(:generator) { Eikopixel::Png::CoverageMatrix.new }
 
   let(:matrix) { generator.build }
   let(:rows) { matrix.fetch("chunks") }
 
   it "keeps both committed artifacts current" do
-    generator.render.each do |name, content|
+    generator.render(matrix).each do |name, content|
       path = File.join(Eikopixel::Png::CoverageMatrix::ROOT, "docs/coverage", name)
       expect(File.read(path)).to eq(content),
                                  "#{name} is stale; run bundle exec rake coverage:matrix"
     end
+  end
+
+  it "counts fixture chunks once across profiles, including unregistered chunks" do
+    measured = matrix.fetch("measured").to_h do |row|
+      [[row.fetch("subformat"), row.fetch("chunk")], row]
+    end
+    expect(measured.keys).to eq(measured.keys.sort)
+    expect(measured.fetch(%w[PNG iDOT])).to include("seen" => 2, "checked" => 2)
+    expect(measured.fetch(%w[PNG eXIf])).to include("seen" => 5, "checked" => 0)
+    expect(measured.fetch(%w[MNG IHDR])).to include("seen" => 2, "checked" => 2)
+    expect(measured.fetch(%w[JNG JHDR])).to include("seen" => 6, "checked" => 6,
+                                                    "requirement_count" => 2)
+    expect(measured.fetch(%w[UNKNOWN IHDR])).to include("seen" => 6)
+  end
+
+  it "counts every profile finding and subtracts distinct fired requirements" do
+    expect(matrix.fetch("profile_diagnostics")).to eq(
+      "archive" => 216, "default" => 27, "minimal" => 27,
+      "print" => 211, "strict" => 27, "web" => 80
+    )
+    missing = matrix.fetch("unfired_ids")
+    expect(missing).to eq(missing.uniq.sort)
+    expect(missing).to include("jng.JHDR.width-zero")
+    expect(missing & %w[jng.JHDR.color-type all.signature.unknown
+                        profile.file.required-missing profile.file.prohibited-present]).to be_empty
+  end
+
+  it "changes both artifacts when only measured coverage changes" do
+    original = generator.render(matrix)
+    matrix.fetch("measured").first["seen"] += 1
+    generator.render(matrix).each { |name, content| expect(content).not_to eq(original.fetch(name)) }
   end
 
   it "includes all registered validators and available profiles" do
@@ -62,7 +93,8 @@ RSpec.describe "Static chunk coverage matrix" do
     )
     inventory = instance_double(Eikopixel::Png::Diagnostics::Catalog, requirements: [requirement])
     allow(Eikopixel::Png::Diagnostics::Catalog).to receive(:default).and_return(inventory)
-    ihdr = rows.find { |row| row.fetch("chunk") == "IHDR" }
+    inventory_rows = Eikopixel::Png::CoverageMatrix.new(fixtures: []).build.fetch("chunks")
+    ihdr = inventory_rows.find { |row| row.fetch("chunk") == "IHDR" }
     expect(ihdr.fetch("requirement_count")).to eq(1)
   end
 

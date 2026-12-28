@@ -597,3 +597,533 @@ chunks:
     print: optional
     strict: optional
     web: optional
+measured:
+- subformat: JNG
+  chunk: IDAT
+  seen: 1
+  checked: 1
+  requirement_count: 1
+- subformat: JNG
+  chunk: IEND
+  seen: 5
+  checked: 5
+  requirement_count: 2
+- subformat: JNG
+  chunk: JDAT
+  seen: 5
+  checked: 5
+  requirement_count: 2
+- subformat: JNG
+  chunk: JHDR
+  seen: 6
+  checked: 6
+  requirement_count: 2
+- subformat: MNG
+  chunk: IDAT
+  seen: 2
+  checked: 2
+  requirement_count: 1
+- subformat: MNG
+  chunk: IEND
+  seen: 2
+  checked: 2
+  requirement_count: 1
+- subformat: MNG
+  chunk: IHDR
+  seen: 2
+  checked: 2
+  requirement_count: 1
+- subformat: MNG
+  chunk: MEND
+  seen: 5
+  checked: 5
+  requirement_count: 1
+- subformat: MNG
+  chunk: MHDR
+  seen: 6
+  checked: 6
+  requirement_count: 3
+- subformat: MNG
+  chunk: TERM
+  seen: 1
+  checked: 1
+  requirement_count: 1
+- subformat: PNG
+  chunk: IDAT
+  seen: 505
+  checked: 505
+  requirement_count: 3
+- subformat: PNG
+  chunk: IEND
+  seen: 174
+  checked: 174
+  requirement_count: 1
+- subformat: PNG
+  chunk: IHDR
+  seen: 174
+  checked: 174
+  requirement_count: 3
+- subformat: PNG
+  chunk: PLTE
+  seen: 65
+  checked: 65
+  requirement_count: 0
+- subformat: PNG
+  chunk: bKGD
+  seen: 13
+  checked: 13
+  requirement_count: 0
+- subformat: PNG
+  chunk: cHRM
+  seen: 3
+  checked: 3
+  requirement_count: 1
+- subformat: PNG
+  chunk: cICP
+  seen: 1
+  checked: 1
+  requirement_count: 1
+- subformat: PNG
+  chunk: eXIf
+  seen: 5
+  checked: 0
+  requirement_count: 0
+- subformat: PNG
+  chunk: gAMA
+  seen: 153
+  checked: 153
+  requirement_count: 0
+- subformat: PNG
+  chunk: hIST
+  seen: 2
+  checked: 2
+  requirement_count: 0
+- subformat: PNG
+  chunk: iCCP
+  seen: 1
+  checked: 1
+  requirement_count: 1
+- subformat: PNG
+  chunk: iDOT
+  seen: 2
+  checked: 2
+  requirement_count: 0
+- subformat: PNG
+  chunk: iTXt
+  seen: 34
+  checked: 34
+  requirement_count: 0
+- subformat: PNG
+  chunk: pHYs
+  seen: 8
+  checked: 8
+  requirement_count: 1
+- subformat: PNG
+  chunk: sBIT
+  seen: 49
+  checked: 49
+  requirement_count: 1
+- subformat: PNG
+  chunk: sPLT
+  seen: 4
+  checked: 4
+  requirement_count: 0
+- subformat: PNG
+  chunk: sRGB
+  seen: 2
+  checked: 2
+  requirement_count: 0
+- subformat: PNG
+  chunk: tEXt
+  seen: 8
+  checked: 8
+  requirement_count: 0
+- subformat: PNG
+  chunk: tIME
+  seen: 3
+  checked: 3
+  requirement_count: 2
+- subformat: PNG
+  chunk: tRNS
+  seen: 11
+  checked: 11
+  requirement_count: 0
+- subformat: PNG
+  chunk: zTXt
+  seen: 4
+  checked: 4
+  requirement_count: 0
+- subformat: UNKNOWN
+  chunk: IDAT
+  seen: 5
+  checked: 5
+  requirement_count: 1
+- subformat: UNKNOWN
+  chunk: IEND
+  seen: 5
+  checked: 5
+  requirement_count: 1
+- subformat: UNKNOWN
+  chunk: IHDR
+  seen: 6
+  checked: 6
+  requirement_count: 1
+- subformat: UNKNOWN
+  chunk: gAMA
+  seen: 5
+  checked: 5
+  requirement_count: 0
+profile_diagnostics:
+  archive: 216
+  default: 27
+  minimal: 27
+  print: 211
+  strict: 27
+  web: 80
+unfired_ids:
+- all.chunk.length-exceeds-data
+- all.chunk.truncated
+- all.helper.crc
+- all.helper.enum
+- all.helper.length
+- all.helper.range
+- apng.acTL.before-fctl
+- apng.acTL.before-idat
+- apng.acTL.crc
+- apng.acTL.length
+- apng.acTL.num-frames-zero
+- apng.fcTL.blend-op
+- apng.fcTL.crc
+- apng.fcTL.dimensions-zero
+- apng.fcTL.dispose-op
+- apng.fcTL.exceeds-ihdr
+- apng.fcTL.extends-ihdr-height
+- apng.fcTL.extends-ihdr-width
+- apng.fcTL.length
+- apng.fcTL.requires-actl
+- apng.fcTL.sequence-number
+- apng.fdAT.after-fctl
+- apng.fdAT.crc
+- apng.fdAT.frame-data-empty
+- apng.fdAT.min-length
+- apng.fdAT.requires-actl
+- apng.fdAT.requires-fctl
+- apng.fdAT.sequence-number
+- jng.IEND.last-chunk
+- jng.JDAT.before-iend
+- jng.JDAT.crc
+- jng.JDAT.min-length
+- jng.JHDR.crc
+- jng.JHDR.first-chunk
+- jng.JHDR.height-zero
+- jng.JHDR.image-sample-depth
+- jng.JHDR.interlace-method
+- jng.JHDR.length
+- jng.JHDR.missing
+- jng.JHDR.width-zero
+- jng.JSEP.after-jdat
+- jng.JSEP.after-jhdr
+- jng.JSEP.before-iend
+- jng.JSEP.crc
+- jng.JSEP.length
+- jng.JSEP.sample-depth
+- mng.BACK.after-mhdr
+- mng.BACK.before-mend
+- mng.BACK.crc
+- mng.BACK.length
+- mng.BACK.mandatory-flag
+- mng.BACK.tile-mode
+- mng.CLIP.after-mhdr
+- mng.CLIP.before-mend
+- mng.CLIP.crc
+- mng.CLIP.length
+- mng.CLON.after-mhdr
+- mng.CLON.before-mend
+- mng.CLON.crc
+- mng.CLON.length
+- mng.DEFI.after-mhdr
+- mng.DEFI.before-mend
+- mng.DEFI.clip-horizontal-order
+- mng.DEFI.clip-vertical-order
+- mng.DEFI.crc
+- mng.DEFI.length
+- mng.DHDR.after-mhdr
+- mng.DHDR.before-mend
+- mng.DHDR.block-height-zero
+- mng.DHDR.block-width-zero
+- mng.DHDR.crc
+- mng.DHDR.delta-type
+- mng.DHDR.image-type
+- mng.DHDR.length
+- mng.DISC.after-mhdr
+- mng.DISC.before-mend
+- mng.DISC.crc
+- mng.DISC.length-multiple-of-2
+- mng.ENDL.after-loop
+- mng.ENDL.after-mhdr
+- mng.ENDL.before-mend
+- mng.ENDL.crc
+- mng.ENDL.length
+- mng.ENDL.nesting-level
+- mng.ENDL.requires-loop
+- mng.FRAM.after-mhdr
+- mng.FRAM.before-mend
+- mng.FRAM.crc
+- mng.FRAM.framing-mode
+- mng.FRAM.subframe-name-length
+- mng.LOOP.after-mhdr
+- mng.LOOP.before-mend
+- mng.LOOP.crc
+- mng.LOOP.length
+- mng.LOOP.termination-condition
+- mng.MEND.crc
+- mng.MEND.last-chunk
+- mng.MEND.length
+- mng.MEND.requires-mhdr
+- mng.MHDR.length
+- mng.MHDR.missing
+- mng.MOVE.after-mhdr
+- mng.MOVE.before-mend
+- mng.MOVE.crc
+- mng.MOVE.length
+- mng.SAVE.after-mhdr
+- mng.SAVE.before-mend
+- mng.SAVE.crc
+- mng.SAVE.length
+- mng.SEEK.after-mhdr
+- mng.SEEK.before-mend
+- mng.SEEK.crc
+- mng.SEEK.length
+- mng.SEEK.requires-save
+- mng.SHOW.after-mhdr
+- mng.SHOW.before-mend
+- mng.SHOW.crc
+- mng.SHOW.length
+- mng.TERM.action-after-iterations
+- mng.TERM.before-mend
+- mng.TERM.crc
+- mng.TERM.length
+- mng.TERM.termination-action
+- png.IDAT.after-ihdr
+- png.IDAT.after-plte
+- png.IDAT.empty
+- png.IEND.after-ihdr
+- png.IEND.crc
+- png.IEND.last-chunk
+- png.IEND.length
+- png.IEND.missing
+- png.IHDR.compression-method
+- png.IHDR.filter-method
+- png.IHDR.first-chunk
+- png.IHDR.height-recommended-max
+- png.IHDR.height-zero
+- png.IHDR.interlace-method
+- png.IHDR.length
+- png.IHDR.missing
+- png.IHDR.width-recommended-max
+- png.IHDR.width-zero
+- png.PLTE.color-type-grayscale
+- png.PLTE.color-type-unknown
+- png.PLTE.crc
+- png.PLTE.entries-max
+- png.PLTE.entries-none
+- png.PLTE.entries-vs-bit-depth
+- png.PLTE.length-multiple-of-3
+- png.bKGD.after-plte
+- png.bKGD.before-idat
+- png.bKGD.crc
+- png.bKGD.length
+- png.bKGD.palette-index
+- png.bKGD.single-instance
+- png.cHRM.before-idat
+- png.cHRM.before-plte
+- png.cHRM.chromaticity-range
+- png.cHRM.crc
+- png.cHRM.length
+- png.cHRM.single-instance
+- png.cHRM.srgb-consistency
+- png.cICP.before-idat
+- png.cICP.before-plte
+- png.cICP.coexist-srgb
+- png.cICP.color-primaries
+- png.cICP.color-primaries-reserved
+- png.cICP.full-range-flag
+- png.cICP.length
+- png.cICP.matrix-coefficients
+- png.cICP.single-instance
+- png.cICP.transfer-function
+- png.cICP.transfer-function-reserved
+- png.chunk.unknown-critical
+- png.gAMA.before-idat
+- png.gAMA.before-plte
+- png.gAMA.crc
+- png.gAMA.length
+- png.gAMA.single-instance
+- png.gAMA.srgb-consistency
+- png.gAMA.value-zero
+- png.hIST.after-ihdr
+- png.hIST.after-plte
+- png.hIST.before-idat
+- png.hIST.color-type-indexed
+- png.hIST.crc
+- png.hIST.length
+- png.hIST.single-instance
+- png.iCCP.before-idat
+- png.iCCP.before-plte
+- png.iCCP.coexist-srgb
+- png.iCCP.compression-method
+- png.iCCP.crc
+- png.iCCP.decompress
+- png.iCCP.min-length
+- png.iCCP.name-consecutive-spaces
+- png.iCCP.name-empty
+- png.iCCP.name-leading-space
+- png.iCCP.name-printable
+- png.iCCP.name-too-long
+- png.iCCP.name-trailing-space
+- png.iCCP.null-separator
+- png.iCCP.profile-min-length
+- png.iCCP.profile-signature
+- png.iCCP.single-instance
+- png.iDOT.before-idat
+- png.iDOT.crc
+- png.iDOT.length
+- png.iDOT.single-instance
+- png.iTXt.compression-flag
+- png.iTXt.compression-method
+- png.iTXt.crc
+- png.iTXt.decompress
+- png.iTXt.decompressed-text-utf8
+- png.iTXt.language-tag-ascii
+- png.iTXt.min-length
+- png.iTXt.name-consecutive-spaces
+- png.iTXt.name-empty
+- png.iTXt.name-leading-space
+- png.iTXt.name-printable
+- png.iTXt.name-too-long
+- png.iTXt.name-trailing-space
+- png.iTXt.null-separators
+- png.iTXt.text-utf8
+- png.iTXt.translated-keyword-utf8
+- png.mDCv.before-idat
+- png.mDCv.before-plte
+- png.mDCv.coordinate-range
+- png.mDCv.length
+- png.mDCv.luminance-order
+- png.mDCv.max-luminance-high
+- png.mDCv.max-luminance-zero
+- png.mDCv.primary-sum
+- png.mDCv.single-instance
+- png.mDCv.white-point-sum
+- png.oFFs.before-idat
+- png.oFFs.crc
+- png.oFFs.length
+- png.oFFs.single-instance
+- png.oFFs.unit
+- png.pCAL.before-idat
+- png.pCAL.crc
+- png.pCAL.equation-type
+- png.pCAL.min-length
+- png.pCAL.name-consecutive-spaces
+- png.pCAL.name-empty
+- png.pCAL.name-leading-space
+- png.pCAL.name-printable
+- png.pCAL.name-too-long
+- png.pCAL.name-trailing-space
+- png.pCAL.null-separator
+- png.pCAL.parameter-count
+- png.pCAL.parameter-count-mismatch
+- png.pCAL.parameter-format
+- png.pCAL.parameter-terminator
+- png.pCAL.single-instance
+- png.pCAL.unit-terminator
+- png.pHYs.before-idat
+- png.pHYs.crc
+- png.pHYs.length
+- png.pHYs.single-instance
+- png.pHYs.unit-specifier
+- png.sBIT.before-idat
+- png.sBIT.before-plte
+- png.sBIT.bits-exceed-depth
+- png.sBIT.bits-zero
+- png.sBIT.crc
+- png.sBIT.length
+- png.sBIT.single-instance
+- png.sCAL.before-idat
+- png.sCAL.crc
+- png.sCAL.height-format
+- png.sCAL.height-positive
+- png.sCAL.min-length
+- png.sCAL.null-separators
+- png.sCAL.single-instance
+- png.sCAL.unit
+- png.sCAL.width-format
+- png.sCAL.width-positive
+- png.sPLT.before-idat
+- png.sPLT.crc
+- png.sPLT.entries-length
+- png.sPLT.entries-none
+- png.sPLT.min-length
+- png.sPLT.name-consecutive-spaces
+- png.sPLT.name-empty
+- png.sPLT.name-leading-space
+- png.sPLT.name-printable
+- png.sPLT.name-too-long
+- png.sPLT.name-trailing-space
+- png.sPLT.null-separator
+- png.sPLT.sample-depth
+- png.sRGB.before-idat
+- png.sRGB.before-plte
+- png.sRGB.crc
+- png.sRGB.gama-consistency
+- png.sRGB.length
+- png.sRGB.rendering-intent
+- png.sRGB.single-instance
+- png.sTER.before-idat
+- png.sTER.crc
+- png.sTER.length
+- png.sTER.mode
+- png.sTER.single-instance
+- png.tEXt.crc
+- png.tEXt.min-length
+- png.tEXt.name-consecutive-spaces
+- png.tEXt.name-empty
+- png.tEXt.name-leading-space
+- png.tEXt.name-printable
+- png.tEXt.name-too-long
+- png.tEXt.name-trailing-space
+- png.tEXt.null-separator
+- png.tIME.crc
+- png.tIME.day
+- png.tIME.day-of-month
+- png.tIME.hour
+- png.tIME.length
+- png.tIME.minute
+- png.tIME.month
+- png.tIME.second
+- png.tIME.single-instance
+- png.tRNS.after-plte
+- png.tRNS.before-idat
+- png.tRNS.color-type-alpha
+- png.tRNS.color-type-unknown
+- png.tRNS.crc
+- png.tRNS.entries-exceed-palette
+- png.tRNS.indexed-length
+- png.tRNS.indexed-needs-plte
+- png.tRNS.length
+- png.tRNS.single-instance
+- png.zTXt.compression-method
+- png.zTXt.crc
+- png.zTXt.decompress
+- png.zTXt.min-length
+- png.zTXt.name-consecutive-spaces
+- png.zTXt.name-empty
+- png.zTXt.name-leading-space
+- png.zTXt.name-printable
+- png.zTXt.name-too-long
+- png.zTXt.name-trailing-space
+- png.zTXt.null-separator
+- png.zlib.output-limit
+- profile.chunk.prohibited
+- profile.chunk.undefined
+- profile.chunk.unknown-profile
