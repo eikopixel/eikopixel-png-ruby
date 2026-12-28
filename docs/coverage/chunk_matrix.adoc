@@ -68,7 +68,8 @@ Undefined means the profile does not list the chunk.
 
 == Fixture coverage
 
-Each fixture contributes its chunks once, grouped by detected file type.
+Each fixture contributes its chunks once, grouped by subformat.
+PNG files containing an animation control chunk (acTL) count as APNG.
 Checked counts occurrences dispatched to registered validators.
 Distinct catalog requirements include findings across all profiles.
 Only observed chunk types are shown.
@@ -76,6 +77,13 @@ Only observed chunk types are shown.
 [options="header"]
 |===
 |Subformat |Chunk |Seen |Checked |Distinct requirement IDs
+|APNG |IDAT |1 |1 |0
+|APNG |IEND |1 |1 |0
+|APNG |IHDR |1 |1 |0
+|APNG |acTL |1 |1 |0
+|APNG |fcTL |2 |2 |0
+|APNG |fdAT |1 |1 |0
+|APNG |gAMA |1 |1 |0
 |JNG |IDAT |1 |1 |1
 |JNG |IEND |5 |5 |2
 |JNG |JDAT |5 |5 |2
@@ -116,10 +124,10 @@ Only observed chunk types are shown.
 [options="header"]
 |===
 |Profile |Profile diagnostics
-|archive |216
+|archive |217
 |default |27
 |minimal |27
-|print |211
+|print |212
 |strict |27
 |web |80
 |===
