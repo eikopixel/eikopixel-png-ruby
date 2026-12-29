@@ -12,6 +12,10 @@ name: PNG reader regressions
       - "spec/support/chunk_mutator.rb"
       - ".github/workflows/fuzz.yml"
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
