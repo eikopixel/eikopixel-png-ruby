@@ -978,6 +978,14 @@ After checking out the repo, run `bin/setup` to install dependencies. Then, run
 `rake spec` to run the tests. You can also run `bin/console` for an interactive
 prompt that will allow you to experiment.
 
+The shared conformance corpus lives in
+https://github.com/eikopixel/eikopixel-png-testsuite[eikopixel-png-testsuite]:
+synthetic PNG/APNG fixtures with per-fixture expectations in
+`expectations/manifest.json` (the same corpus the Rust crate and the Python
+bindings consume). Check the suite out next to this repository and run
+`python3 script/validate.py` there to prove corpus integrity before comparing
+the validator's verdicts against the manifest.
+
 To install this gem onto your local machine, run `bundle exec rake install`.
 
 == Contributing
