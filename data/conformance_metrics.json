@@ -1,0 +1,111 @@
+{
+  "definitions": {
+    "fixture_pass_percent": "Percentage of the shipped fixture corpus (spec/fixtures, one committed golden report per fixture under spec/fixtures/diagnostics) that passes under the profile: the non-profile diagnostics equal the golden report, and the profile.* diagnostics equal the policy findings the profile's chunk lists imply for the fixture's chunk types (a required chunk absent, a prohibited chunk present).",
+    "optional_chunks": "Chunk types the profile lists as optional (every registered chunk type when the profile allows any).",
+    "prohibited_chunks": "Chunk types the profile prohibits.",
+    "registered_percent": "Percentage of the profile's declared requirement rules whose emitters are all call sites in shipped source files under lib/eikopixel/png.",
+    "required_chunks": "Chunk types the profile requires to be present.",
+    "rules": "Declared requirement rules of the lens: the conformance requirements of the diagnostic catalog (config/diagnostics.yml; informational findings excluded), which every profile runs."
+  },
+  "generated_by": "script/conformance_metrics.rb",
+  "profiles": [
+    {
+      "description": "Archive: Long-term preservation with full metadata",
+      "fixtures": {
+        "passed": 192,
+        "percent": 100.0,
+        "total": 192
+      },
+      "optional_chunks": 18,
+      "profile": "archive",
+      "prohibited_chunks": 0,
+      "registered": 368,
+      "registered_percent": 100.0,
+      "required_chunks": 4,
+      "rules": 368,
+      "specification": "https://www.w3.org/TR/2003/REC-PNG-20031110/"
+    },
+    {
+      "description": "Default: Permissive validation (all standard chunks allowed)",
+      "fixtures": {
+        "passed": 192,
+        "percent": 100.0,
+        "total": 192
+      },
+      "optional_chunks": 21,
+      "profile": "default",
+      "prohibited_chunks": 0,
+      "registered": 368,
+      "registered_percent": 100.0,
+      "required_chunks": 3,
+      "rules": 368,
+      "specification": "https://www.w3.org/TR/2003/REC-PNG-20031110/"
+    },
+    {
+      "description": "Minimal: Minimal valid PNG with only critical chunks",
+      "fixtures": {
+        "passed": 192,
+        "percent": 100.0,
+        "total": 192
+      },
+      "optional_chunks": 0,
+      "profile": "minimal",
+      "prohibited_chunks": 0,
+      "registered": 368,
+      "registered_percent": 100.0,
+      "required_chunks": 3,
+      "rules": 368,
+      "specification": "https://www.w3.org/TR/2003/REC-PNG-20031110/"
+    },
+    {
+      "description": "Print: High quality for printing",
+      "fixtures": {
+        "passed": 192,
+        "percent": 100.0,
+        "total": 192
+      },
+      "optional_chunks": 12,
+      "profile": "print",
+      "prohibited_chunks": 0,
+      "registered": 368,
+      "registered_percent": 100.0,
+      "required_chunks": 4,
+      "rules": 368,
+      "specification": "https://www.w3.org/TR/2003/REC-PNG-20031110/"
+    },
+    {
+      "description": "Strict: Full PNG specification compliance",
+      "fixtures": {
+        "passed": 192,
+        "percent": 100.0,
+        "total": 192
+      },
+      "optional_chunks": 21,
+      "profile": "strict",
+      "prohibited_chunks": 0,
+      "registered": 368,
+      "registered_percent": 100.0,
+      "required_chunks": 3,
+      "rules": 368,
+      "specification": "https://www.w3.org/TR/2003/REC-PNG-20031110/"
+    },
+    {
+      "description": "Web: Optimized for web browsers",
+      "fixtures": {
+        "passed": 192,
+        "percent": 100.0,
+        "total": 192
+      },
+      "optional_chunks": 10,
+      "profile": "web",
+      "prohibited_chunks": 3,
+      "registered": 368,
+      "registered_percent": 100.0,
+      "required_chunks": 3,
+      "rules": 368,
+      "specification": "https://www.w3.org/TR/2003/REC-PNG-20031110/"
+    }
+  ],
+  "schema": 1,
+  "source": "https://github.com/eikopixel/eikopixel-png-ruby"
+}
