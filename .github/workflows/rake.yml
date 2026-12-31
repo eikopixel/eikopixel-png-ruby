@@ -22,8 +22,10 @@ jobs:
       # Drop the Windows-only mswin-4.1 row: its native toolchain cannot
       # build the gem stack under MSVC (metanorma/ci#623).
       excluded-rubies: '["mswin-4.1"]'
-      # tests-passed dispatch is refused on pull_request runs; releases come from push
-      cascade: ${{ github.event_name != 'pull_request' }}
+      # Releases are dispatched through release.yml; there is no tests-passed
+      # consumer, so the shared workflow must not repository-dispatch (the
+      # github token has no dispatch scope).
+      cascade: false
     secrets:
       pat_token: ${{ secrets.CLARICLE_CI_PAT_TOKEN }}
 
