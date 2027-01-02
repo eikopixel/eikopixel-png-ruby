@@ -71,20 +71,20 @@ module Eikopixel
                        chunk_index: nil, field: nil, expected: nil,
                        actual: nil, remediation: nil, citation_uri: nil,
                        citation_label: nil, profile: nil)
-          @severity = Utils::Text.utf8(severity)
-          @message = Utils::Text.utf8(message)
-          @requirement_id = Utils::Text.utf8(requirement_id)
-          @error_type = Utils::Text.utf8(error_type)
-          @chunk_type = Utils::Text.utf8(chunk_type)
+          @severity = severity
+          @message = message
+          @requirement_id = requirement_id
+          @error_type = error_type
+          @chunk_type = chunk_type
           @chunk_offset = chunk_offset
           @chunk_index = chunk_index
-          @field = Utils::Text.utf8(field)
-          @expected = Utils::Text.utf8(expected)
-          @actual = Utils::Text.utf8(actual)
-          @remediation = Utils::Text.utf8(remediation)
-          @citation_uri = Utils::Text.utf8(citation_uri)
-          @citation_label = Utils::Text.utf8(citation_label)
-          @profile = Utils::Text.utf8(profile)
+          @field = field
+          @expected = expected
+          @actual = actual
+          @remediation = remediation
+          @citation_uri = citation_uri
+          @citation_label = citation_label
+          @profile = profile
           # A finding is immutable and shareable from the moment it exists, so
           # the Ractor that built it may publish it.
           Ractor.make_shareable(self)
@@ -118,9 +118,10 @@ module Eikopixel
         # The immutable LensCore diagnostic; all structured fields derive here.
         def to_diagnostic
           LensCore::Diagnostic.new(
-            severity: severity, kind: error_type || "validation",
-            requirement_id: requirement_id || "png.#{error_type || 'unspecified'}",
-            message: message, remediation: remediation,
+            severity: text(severity), kind: text(error_type || "validation"),
+            requirement_id: text(requirement_id ||
+              "png.#{error_type || 'unspecified'}"),
+            message: text(message), remediation: text(remediation),
             citations: lens_citations, context: lens_context,
             location: location&.to_lens
           )
@@ -176,12 +177,13 @@ module Eikopixel
         # @return [Models::ValidationError]
         def to_model
           Models::ValidationError.new(
-            severity: severity, message: message, error_type: error_type,
-            requirement_id: requirement_id, chunk_type: chunk_type,
-            chunk_offset: chunk_offset, chunk_index: chunk_index,
-            field: field, expected: expected, actual: actual,
-            remediation: remediation, citation_uri: citation_uri,
-            citation_label: citation_label, profile: profile
+            severity: text(severity), message: text(message),
+            error_type: text(error_type), requirement_id: text(requirement_id),
+            chunk_type: text(chunk_type), chunk_offset: chunk_offset,
+            chunk_index: chunk_index, field: text(field),
+            expected: text(expected), actual: text(actual),
+            remediation: text(remediation), citation_uri: text(citation_uri),
+            citation_label: text(citation_label), profile: text(profile)
           )
         end
 
@@ -200,14 +202,20 @@ module Eikopixel
         def lens_citations
           return [] if citation_uri.nil?
 
-          [LensCore::Citation.new(uri: citation_uri, label: citation_label)]
+          [LensCore::Citation.new(uri: text(citation_uri),
+                                  label: text(citation_label))]
         end
 
         # Profile policy findings have no byte position, so the profile and
         # chunk type travel as context instead of a location.
         def lens_context
-          { "expected" => expected, "actual" => actual, "profile" => profile,
-            "chunk_type" => (chunk_type if location.nil?) }.compact
+          { "expected" => text(expected), "actual" => text(actual),
+            "profile" => text(profile),
+            "chunk_type" => (text(chunk_type) if location.nil?) }.compact
+        end
+
+        def text(value)
+          Utils::Text.utf8(value)
         end
       end
     end

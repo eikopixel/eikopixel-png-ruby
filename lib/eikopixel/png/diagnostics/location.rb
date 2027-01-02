@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../utils/text"
+
 module Eikopixel
   module Png
     module Diagnostics
@@ -22,8 +24,8 @@ module Eikopixel
           LensCore::Location.binary(
             byte_offset: byte_offset,
             record_index: chunk_index,
-            record_type: chunk_type,
-            extensions: field.nil? ? {} : { "field" => field },
+            record_type: Utils::Text.utf8(chunk_type),
+            extensions: lens_extensions,
           )
         end
 
@@ -40,6 +42,14 @@ module Eikopixel
 
         def to_a
           [byte_offset, chunk_type, chunk_index, field]
+        end
+
+        private
+
+        def lens_extensions
+          return {} if field.nil?
+
+          { "field" => Utils::Text.utf8(field) }
         end
       end
     end
