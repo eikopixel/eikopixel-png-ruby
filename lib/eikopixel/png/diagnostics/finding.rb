@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative "location"
+require_relative "../utils/text"
 
 module Eikopixel
   module Png
@@ -70,20 +71,20 @@ module Eikopixel
                        chunk_index: nil, field: nil, expected: nil,
                        actual: nil, remediation: nil, citation_uri: nil,
                        citation_label: nil, profile: nil)
-          @severity = severity
-          @message = message
-          @requirement_id = requirement_id
-          @error_type = error_type
-          @chunk_type = chunk_type
+          @severity = Utils::Text.utf8(severity)
+          @message = Utils::Text.utf8(message)
+          @requirement_id = Utils::Text.utf8(requirement_id)
+          @error_type = Utils::Text.utf8(error_type)
+          @chunk_type = Utils::Text.utf8(chunk_type)
           @chunk_offset = chunk_offset
           @chunk_index = chunk_index
-          @field = field
-          @expected = expected
-          @actual = actual
-          @remediation = remediation
-          @citation_uri = citation_uri
-          @citation_label = citation_label
-          @profile = profile
+          @field = Utils::Text.utf8(field)
+          @expected = Utils::Text.utf8(expected)
+          @actual = Utils::Text.utf8(actual)
+          @remediation = Utils::Text.utf8(remediation)
+          @citation_uri = Utils::Text.utf8(citation_uri)
+          @citation_label = Utils::Text.utf8(citation_label)
+          @profile = Utils::Text.utf8(profile)
           # A finding is immutable and shareable from the moment it exists, so
           # the Ractor that built it may publish it.
           Ractor.make_shareable(self)

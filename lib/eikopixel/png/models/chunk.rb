@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../utils/text"
+
 module Eikopixel
   module Png
     module Models
@@ -23,7 +25,7 @@ module Eikopixel
         # @return [Chunk]
         def self.from_bindata(read_chunk, offset = 0)
           new(
-            type: read_chunk.type,
+            type: Utils::Text.utf8(read_chunk.type),
             length: read_chunk.length,
             data: read_chunk.data,
             crc: read_chunk.crc,
