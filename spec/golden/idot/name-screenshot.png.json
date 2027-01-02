@@ -6,6 +6,13 @@
   "compression_ratio": -92.0,
   "crc_errors_count": 0,
   "valid": true,
+  "image": {
+    "width": 162,
+    "height": 52,
+    "bit_depth": 8,
+    "color_type": "truecolor+alpha",
+    "interlaced": false
+  },
   "chunks": {
     "total": 9,
     "types": [

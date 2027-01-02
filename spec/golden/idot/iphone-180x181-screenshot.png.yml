@@ -6,6 +6,12 @@ file_size: 31921
 compression_ratio: -76.8
 crc_errors_count: 0
 valid: true
+image:
+  width: 180
+  height: 181
+  bit_depth: 8
+  color_type: truecolor+alpha
+  interlaced: false
 chunks:
   total: 9
   types:
